@@ -1,0 +1,2385 @@
+# LexiForge
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LexiForge · C1–C2 Futuristic English Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <style>
+    :root {
+      /* Default: Obsidian Glass (Futuristic Dark) */
+      --bg: #070913;
+      --bg-mesh-1: rgba(99, 102, 241, 0.18);
+      --bg-mesh-2: rgba(14, 165, 233, 0.14);
+      --bg-mesh-3: rgba(168, 85, 247, 0.11);
+      --surface: rgba(15, 20, 36, 0.72);
+      --surface-solid: #0f1424;
+      --surface-2: rgba(255, 255, 255, 0.055);
+      --text: #f1f5ff;
+      --muted: #93a1be;
+      --border: rgba(255, 255, 255, 0.10);
+      --border-strong: rgba(255, 255, 255, 0.20);
+      --accent: #7c8cff;
+      --accent-2: #38bdf8;
+      --accent-soft: rgba(124, 140, 255, 0.16);
+      --accent-text: #060914;
+      --success: #34d399;
+      --warning: #fbbf24;
+      --danger: #fb7185;
+      --shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
+    }
+
+    [data-theme="aurora"] {
+      --bg: #f3f6fc;
+      --bg-mesh-1: rgba(99, 102, 241, 0.14);
+      --bg-mesh-2: rgba(14, 165, 233, 0.12);
+      --bg-mesh-3: rgba(236, 72, 153, 0.08);
+      --surface: rgba(255, 255, 255, 0.78);
+      --surface-solid: #ffffff;
+      --surface-2: rgba(15, 23, 42, 0.045);
+      --text: #0b1120;
+      --muted: #5a6782;
+      --border: rgba(15, 23, 42, 0.09);
+      --border-strong: rgba(15, 23, 42, 0.18);
+      --accent: #4f46e5;
+      --accent-2: #0284c7;
+      --accent-soft: rgba(79, 70, 229, 0.11);
+      --accent-text: #ffffff;
+      --shadow: 0 16px 40px rgba(15, 23, 42, 0.08);
+    }
+
+    [data-theme="cream"] {
+      --bg: #f8f3ea;
+      --bg-mesh-1: rgba(180, 83, 9, 0.09);
+      --bg-mesh-2: rgba(217, 119, 6, 0.07);
+      --bg-mesh-3: rgba(120, 53, 15, 0.05);
+      --surface: rgba(255, 252, 246, 0.86);
+      --surface-solid: #fffcf6;
+      --surface-2: rgba(120, 80, 40, 0.06);
+      --text: #271e16;
+      --muted: #786452;
+      --border: rgba(120, 80, 40, 0.14);
+      --border-strong: rgba(120, 80, 40, 0.25);
+      --accent: #b45309;
+      --accent-2: #d97706;
+      --accent-soft: rgba(180, 83, 9, 0.12);
+      --accent-text: #ffffff;
+      --shadow: 0 14px 34px rgba(70, 40, 15, 0.08);
+    }
+
+    [data-theme="quantum"] {
+      --bg: #050a14;
+      --bg-mesh-1: rgba(6, 182, 212, 0.20);
+      --bg-mesh-2: rgba(59, 130, 246, 0.16);
+      --bg-mesh-3: rgba(16, 185, 129, 0.10);
+      --surface: rgba(9, 20, 36, 0.74);
+      --surface-solid: #091424;
+      --surface-2: rgba(56, 189, 248, 0.08);
+      --text: #ecfeff;
+      --muted: #84adc0;
+      --border: rgba(56, 189, 248, 0.16);
+      --border-strong: rgba(56, 189, 248, 0.30);
+      --accent: #22d3ee;
+      --accent-2: #3b82f6;
+      --accent-soft: rgba(34, 211, 238, 0.14);
+      --accent-text: #041019;
+    }
+
+    [data-theme="cyber"] {
+      --bg: #090512;
+      --bg-mesh-1: rgba(192, 38, 211, 0.20);
+      --bg-mesh-2: rgba(124, 58, 237, 0.20);
+      --bg-mesh-3: rgba(244, 63, 94, 0.12);
+      --surface: rgba(22, 12, 40, 0.76);
+      --surface-solid: #160c28;
+      --surface-2: rgba(217, 70, 239, 0.08);
+      --text: #faf5ff;
+      --muted: #b09dc9;
+      --border: rgba(192, 132, 252, 0.18);
+      --border-strong: rgba(192, 132, 252, 0.34);
+      --accent: #d946ef;
+      --accent-2: #8b5cf6;
+      --accent-soft: rgba(217, 70, 239, 0.16);
+      --accent-text: #0a0414;
+    }
+
+    [data-theme="emerald"] {
+      --bg: #06110e;
+      --bg-mesh-1: rgba(16, 185, 129, 0.18);
+      --bg-mesh-2: rgba(20, 184, 166, 0.12);
+      --bg-mesh-3: rgba(52, 211, 153, 0.08);
+      --surface: rgba(10, 28, 23, 0.76);
+      --surface-solid: #0a1c17;
+      --surface-2: rgba(52, 211, 153, 0.08);
+      --text: #ecfdf5;
+      --muted: #84b3a3;
+      --border: rgba(52, 211, 153, 0.15);
+      --border-strong: rgba(52, 211, 153, 0.28);
+      --accent: #34d399;
+      --accent-2: #2dd4bf;
+      --accent-soft: rgba(52, 211, 153, 0.14);
+      --accent-text: #04130e;
+    }
+
+    [data-theme="sakura"] {
+      --bg: #fff3f7;
+      --bg-mesh-1: rgba(244, 63, 94, 0.12);
+      --bg-mesh-2: rgba(236, 72, 153, 0.09);
+      --bg-mesh-3: rgba(251, 146, 60, 0.07);
+      --surface: rgba(255, 255, 255, 0.82);
+      --surface-solid: #ffffff;
+      --surface-2: rgba(225, 29, 72, 0.055);
+      --text: #320d1d;
+      --muted: #8d556b;
+      --border: rgba(225, 29, 72, 0.14);
+      --border-strong: rgba(225, 29, 72, 0.26);
+      --accent: #e11d48;
+      --accent-2: #ec4899;
+      --accent-soft: rgba(225, 29, 72, 0.11);
+      --accent-text: #ffffff;
+      --shadow: 0 16px 36px rgba(190, 24, 93, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 12% 14%, var(--bg-mesh-1) 0%, transparent 40%),
+        radial-gradient(circle at 86% 10%, var(--bg-mesh-2) 0%, transparent 38%),
+        radial-gradient(circle at 55% 88%, var(--bg-mesh-3) 0%, transparent 42%);
+    }
+
+    .font-display { font-family: 'Space Grotesk', 'Inter', sans-serif; }
+
+    .glass {
+      background: var(--surface);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .card {
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      transition: border-color 0.2s ease, transform 0.18s ease;
+    }
+    .card-hover:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+    .card-soft {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+
+    .btn-accent {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: var(--accent-text);
+      border: none;
+      font-weight: 700;
+      transition: filter 0.15s ease, transform 0.12s ease, box-shadow 0.15s ease;
+      box-shadow: 0 6px 20px rgba(124, 140, 255, 0.22);
+    }
+    .btn-accent:hover { filter: brightness(1.08); }
+    .btn-accent:active { transform: scale(0.98); }
+
+    .btn-ghost {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .btn-ghost:hover { border-color: var(--border-strong); }
+
+    .pill-nav-btn {
+      color: var(--muted);
+      transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+    .pill-nav-btn:hover { color: var(--text); background: var(--surface-2); }
+    .pill-nav-btn.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: var(--accent-text);
+      font-weight: 700;
+      box-shadow: 0 4px 16px rgba(124, 140, 255, 0.28);
+    }
+
+    .muted { color: var(--muted); }
+    .text-accent { color: var(--accent); }
+    .bg-accent-soft { background: var(--accent-soft); }
+    .border-theme { border-color: var(--border); }
+
+    .input-theme {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .input-theme:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .input-theme option { background: var(--surface-solid); color: var(--text); }
+
+    /* Highlighted academic words in articles */
+    .lex-word {
+      color: var(--accent);
+      font-weight: 600;
+      border-bottom: 1.5px dashed var(--accent);
+      padding: 0 2px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+    .lex-word:hover { background: var(--accent-soft); }
+
+    /* 3D Flashcard Flip */
+    .flip-scene { perspective: 1300px; }
+    .flip-card {
+      position: relative;
+      width: 100%;
+      min-height: 360px;
+      transform-style: preserve-3d;
+      transition: transform 0.58s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+    .flip-card.flipped { transform: rotateY(180deg); }
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 24px;
+      background: var(--surface);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border-strong);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow);
+    }
+    .flip-back { transform: rotateY(180deg); overflow-y: auto; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-in { animation: fadeUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 99px; }
+  </style>
+</head>
+<body>
+  <div id="app" class="min-h-screen flex flex-col">
+    <!-- Floating Minimal Futuristic Top Header -->
+    <header class="sticky top-0 z-40 px-3 sm:px-6 pt-3 pb-2">
+      <div class="max-w-[1360px] mx-auto glass rounded-2xl px-3 sm:px-4 h-14 flex items-center justify-between gap-2">
+        <!-- Brand -->
+        <button id="brandHomeBtn" class="flex items-center gap-2.5 shrink-0 text-left group">
+          <div class="w-8 h-8 rounded-xl btn-accent flex items-center justify-center">
+            <i data-lucide="orbit" class="w-4 h-4"></i>
+          </div>
+          <div class="flex items-baseline gap-1.5">
+            <span class="font-display font-bold text-base sm:text-lg tracking-tight">LexiForge</span>
+            <span class="text-[10px] font-bold uppercase tracking-widest px-1.5 py-0.5 rounded-md bg-accent-soft text-accent hidden sm:inline">C1–C2</span>
+          </div>
+        </button>
+
+        <!-- Desktop Centered Floating Pill Nav -->
+        <nav id="desktopNav" class="hidden lg:flex items-center gap-1 p-1 rounded-xl" style="background: var(--surface-2); border: 1px solid var(--border);"></nav>
+
+        <!-- Right Compact HUD -->
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="hudStreakBtn" class="px-2.5 py-1.5 rounded-xl btn-ghost flex items-center gap-1 text-xs font-bold" title="Chuỗi ngày học">
+            <span>🔥</span><span id="statStreak">0</span>
+          </button>
+          <button id="hudCoinsBtn" class="px-2.5 py-1.5 rounded-xl btn-ghost flex items-center gap-1 text-xs font-bold" title="Xu hiện có">
+            <span>🪙</span><span id="statCoins">0</span>
+          </button>
+          <button id="soundToggleBtn" class="p-2 rounded-xl btn-ghost hidden sm:flex" title="Bật/Tắt âm thanh">
+            <i data-lucide="volume-2" class="w-4 h-4"></i>
+          </button>
+          <button id="quickThemeBtn" class="p-2 rounded-xl btn-ghost hidden sm:flex" title="Tùy biến giao diện">
+            <i data-lucide="palette" class="w-4 h-4"></i>
+          </button>
+          <!-- Mobile Menu Drawer Button (replaces clunky bottom taskbar!) -->
+          <button id="mobileMenuBtn" class="lg:hidden p-2 rounded-xl btn-ghost flex items-center justify-center" aria-label="Mở menu">
+            <i data-lucide="menu" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Slide-over Mobile Drawer -->
+    <div id="mobileDrawer" class="fixed inset-0 z-50 hidden">
+      <div id="mobileDrawerBackdrop" class="absolute inset-0 bg-black/60 backdrop-blur-sm"></div>
+      <div class="absolute right-3 top-3 bottom-3 w-72 max-w-[85vw] glass rounded-3xl p-5 flex flex-col gap-3 animate-in">
+        <div class="flex items-center justify-between pb-3 border-b border-theme">
+          <div class="flex items-center gap-2">
+            <div id="drawerAvatar" class="w-9 h-9 rounded-xl bg-accent-soft flex items-center justify-center text-lg">🎓</div>
+            <div>
+              <div id="drawerUserName" class="font-bold text-sm">Học viên</div>
+              <div id="drawerRank" class="text-[11px] muted">🥉 Đồng III · 40 RP</div>
+            </div>
+          </div>
+          <button id="mobileDrawerClose" class="p-2 rounded-xl btn-ghost"><i data-lucide="x" class="w-4 h-4"></i></button>
+        </div>
+        <nav id="mobileDrawerNav" class="flex flex-col gap-1 overflow-y-auto flex-1"></nav>
+        <div class="pt-3 border-t border-theme flex items-center justify-between gap-2">
+          <button id="drawerSoundBtn" class="flex-1 py-2 rounded-xl btn-ghost text-xs font-semibold flex items-center justify-center gap-1.5">
+            <i data-lucide="volume-2" class="w-3.5 h-3.5"></i> Âm thanh
+          </button>
+          <button id="drawerThemeBtn" class="flex-1 py-2 rounded-xl btn-accent text-xs flex items-center justify-center gap-1.5">
+            <i data-lucide="palette" class="w-3.5 h-3.5"></i> Theme
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content Container -->
+    <main id="mainContent" class="flex-1 w-full max-w-[1360px] mx-auto px-3 sm:px-6 pt-4 pb-12"></main>
+  </div>
+
+  <!-- Toast Stack -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
+
+  <!-- Modal -->
+  <div id="modalOverlay" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-md items-center justify-center p-4">
+    <div id="modalBox" class="glass rounded-3xl w-full max-w-xl max-h-[88vh] overflow-y-auto p-5 sm:p-6 animate-in"></div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CONSTANTS & CURATED C1-C2 CONTENT
+    // =========================================================================
+    const STORAGE_KEY = 'lexiforge_c1c2_v2';
+    const DAY = 24 * 3600 * 1000;
+    const now = Date.now();
+
+    const THEMES = [
+      { id: 'obsidian', name: 'Obsidian Glass', preview: '#7c8cff', bg: '#070913', price: 0, free: true },
+      { id: 'aurora', name: 'Aurora Light', preview: '#4f46e5', bg: '#f3f6fc', price: 0, free: true },
+      { id: 'cream', name: 'Editorial Paper', preview: '#b45309', bg: '#f8f3ea', price: 0, free: true },
+      { id: 'quantum', name: 'Quantum Cyan', preview: '#22d3ee', bg: '#050a14', price: 140 },
+      { id: 'emerald', name: 'Emerald Glass', preview: '#34d399', bg: '#06110e', price: 160 },
+      { id: 'sakura', name: 'Sakura Mist', preview: '#e11d48', bg: '#fff3f7', price: 180 },
+      { id: 'cyber', name: 'Neon Synth', preview: '#d946ef', bg: '#090512', price: 280 },
+    ];
+
+    const AVATARS = [
+      { id: 'grad', icon: '🎓', title: 'C1 Scholar', price: 0 },
+      { id: 'owl', icon: '🦉', title: 'Lexicon Keeper', price: 120 },
+      { id: 'atom', icon: '⚛️', title: 'Polyglot Mind', price: 180 },
+      { id: 'rocket', icon: '🚀', title: 'Fluency Voyager', price: 220 },
+      { id: 'dragon', icon: '🐉', title: 'Rhetoric Master', price: 320 },
+      { id: 'crown', icon: '👑', title: 'C2 Sovereign', price: 480 },
+    ];
+
+    const DEFAULT_QUOTES = [
+      'If you are the smartest person in the room, you are in the wrong room — intellectual humility catalyzes extraordinary growth.',
+      'Mastery of nuance separates those who merely communicate from those who genuinely command attention.',
+      'Consistency, albeit unglamorous, invariably outperforms sporadic bursts of motivation.',
+      'Much as talent opens the door, disciplined articulation is what earns you a seat at the table.',
+      'The limits of my language mean the limits of my world. — Ludwig Wittgenstein',
+    ];
+
+    const QUOTE_PACK_SHOP = [
+      'Complacency is the silent adversary of ambition; stay perpetually curious.',
+      'Articulate thought is the clearest evidence of disciplined reading.',
+      'Seek environments that challenge your assumptions rather than merely validate them.',
+      'Every rare word you internalize sharpens the precision with which you perceive reality.',
+      'Progress is seldom linear; it compounds quietly beneath the surface.',
+    ];
+
+    const RANKS = [
+      { name: 'Đồng III', icon: '🥉', minRP: 0, reward: 0 },
+      { name: 'Đồng II', icon: '🥉', minRP: 80, reward: 30 },
+      { name: 'Đồng I', icon: '🥉', minRP: 160, reward: 40 },
+      { name: 'Bạc III', icon: '🥈', minRP: 260, reward: 60 },
+      { name: 'Bạc II', icon: '🥈', minRP: 380, reward: 80 },
+      { name: 'Vàng', icon: '🥇', minRP: 550, reward: 120 },
+      { name: 'Bạch Kim', icon: '💠', minRP: 850, reward: 180 },
+      { name: 'Kim Cương', icon: '💎', minRP: 1250, reward: 260 },
+      { name: 'Cao Thủ', icon: '👑', minRP: 1700, reward: 450 },
+    ];
+
+    const ROOT_INFO = {
+      spect: { meaning: 'Nhìn, quan sát (see/look)', origin: 'Latin specere', color: '#7c8cff' },
+      struct: { meaning: 'Xây dựng, cấu trúc (build)', origin: 'Latin struere', color: '#34d399' },
+      port: { meaning: 'Mang, chuyển tải (carry)', origin: 'Latin portare', color: '#38bdf8' },
+      duct: { meaning: 'Dẫn dắt, tạo ra (lead)', origin: 'Latin ducere', color: '#fbbf24' },
+      dict: { meaning: 'Nói, tuyên bố (say/speak)', origin: 'Latin dictare', color: '#c084fc' },
+      equi: { meaning: 'Cân bằng, ngang bằng (equal)', origin: 'Latin aequus', color: '#fb7185' },
+    };
+
+    // Flagship C1-C2 Lexicon (Rare, high-utility words used both casually & academically)
+    const SEED_WORDS = [
+      {
+        id: 'w1', word: 'ubiquitous', ipa: '/juːˈbɪkwɪtəs/', pos: 'adjective', level: 'C2', register: 'Academic & Casual',
+        vi: 'phổ biến khắp nơi, đâu đâu cũng có', def: 'Present, appearing, or found everywhere at once.',
+        example: 'Short-form video algorithms have become ubiquitous among university students.',
+        root: 'other', family: ['ubiquity (n)', 'ubiquitously (adv)'],
+        collocation: 'ubiquitous presence, seemingly ubiquitous', pattern: 'become ubiquitous in/among',
+        idiom: 'everywhere you turn', note: 'Dùng thay cho “everywhere” cực sang trong cả nói lẫn viết.',
+        srs: { interval: 0, ease: 2.5, reps: 0, nextReview: now - 1000 }, createdAt: now - 9*DAY
+      },
+      {
+        id: 'w2', word: 'ephemeral', ipa: '/ɪˈfemərəl/', pos: 'adjective', level: 'C2', register: 'Literary & Casual',
+        vi: 'phù du, thoáng qua, chóng tàn', def: 'Lasting for a very short time.',
+        example: 'Viral fame is often ephemeral, whereas genuine craft endures.',
+        root: 'other', family: ['ephemerality (n)', 'ephemerally (adv)'],
+        collocation: 'ephemeral beauty, ephemeral fame', pattern: 'ephemeral + N',
+        idiom: 'here today, gone tomorrow', note: 'Từ cực đắt khi nói về mạng xã hội, trend hoặc idol.',
+        srs: { interval: 0, ease: 2.5, reps: 0, nextReview: now - 1000 }, createdAt: now - 8*DAY
+      },
+      {
+        id: 'w3', word: 'albeit', ipa: '/ˌɔːlˈbiːɪt/', pos: 'conjunction', level: 'C1', register: 'Academic & Smart Casual',
+        vi: 'mặc dù, dù rằng (kèm tính/trạng/cụm danh từ)', def: 'Even though; although (used before a concise phrase rather than a full clause).',
+        example: 'She delivered a compelling presentation, albeit slightly rushed at the end.',
+        root: 'other', family: ['although (conj)', 'nonetheless (adv)'],
+        collocation: 'albeit briefly, albeit slowly, albeit imperfect', pattern: 'clause, albeit + adj/adv/NP',
+        idiom: 'take it with a grain of salt', note: 'Rất hiếm khi sai khi chỉ đi với adj/adv/NP, không đi với mệnh đề đầy đủ S+V.',
+        srs: { interval: 0, ease: 2.5, reps: 0, nextReview: now - 1000 }, createdAt: now - 7*DAY
+      },
+      {
+        id: 'w4', word: 'cognizant', ipa: '/ˈkɑːɡnɪzənt/', pos: 'adjective', level: 'C2', register: 'Academic & Formal',
+        vi: 'nhận thức rõ, thấu hiểu', def: 'Having knowledge or awareness of something important.',
+        example: 'High achievers remain cognizant of their blind spots.',
+        root: 'other', family: ['cognition (n)', 'cognitive (adj)', 'recognize (v)'],
+        collocation: 'fully cognizant of, keenly cognizant', pattern: 'be cognizant of + N/V-ing',
+        idiom: 'keep one’s eyes wide open', note: 'Cấp độ nâng cao hơn rất nhiều của “aware of”.',
+        srs: { interval: 0, ease: 2.5, reps: 0, nextReview: now - 1000 }, createdAt: now - 7*DAY
+      },
+      {
+        id: 'w5', word: 'equivocal', ipa: '/ɪˈkwɪvəkl/', pos: 'adjective', level: 'C2', register: 'Academic',
+        vi: 'mập mờ, nước đôi, khó đoán định', def: 'Open to more than one interpretation; deliberately ambiguous.',
+        example: 'His equivocal reply left the committee unsure of his true stance.',
+        root: 'equi', family: ['unequivocal (adj)', 'equivocate (v)', 'equivocation (n)'],
+        collocation: 'equivocal answer, remain equivocal', pattern: 'be equivocal about sth',
+        idiom: 'sit on the fence', note: 'equi (ngang nhau) + voc (giọng nói) → nói 2 hướng.',
+        srs: { interval: 0, ease: 2.5, reps: 0, nextReview: now - 1000 }, createdAt: now - 6*DAY
+      },
+      {
+        id: 'w6', word: 'quintessential', ipa: '/ˌkwɪntɪˈsenʃl/', pos: 'adjective', level: 'C2', register: 'Casual-Smart & Academic',
+        vi: 'tinh túy, điển hình hoàn hảo nhất', def: 'Representing the most perfect or typical example of a quality or class.',
+        example: 'He is the quintessential perfectionist who polishes every footnote.',
+        root: 'other', family: ['quintessence (n)'],
+        collocation: 'quintessential example, quintessential trait', pattern: 'the quintessential + N',
+        idiom: 'the textbook example', note: 'Cực hay dùng khi khen hoặc nhận xét ai/điều gì đặc trưng.',
+        srs: { interval: 1, ease: 2.5, reps: 1, nextReview: now - 1000 }, createdAt: now - 6*DAY
+      },
+      {
+        id: 'w7', word: 'ameliorate', ipa: '/əˈmiːliəreɪt/', pos: 'verb', level: 'C2', register: 'Academic',
+        vi: 'cải thiện, làm dịu bớt (tình huống xấu)', def: 'To make something bad or unsatisfactory better.',
+        example: 'Mentorship programs can ameliorate the anxiety of first-year students.',
+        root: 'other', family: ['amelioration (n)', 'ameliorative (adj)'],
+        collocation: 'ameliorate conditions, ameliorate the impact', pattern: 'ameliorate + problem/situation',
+        idiom: 'ease the burden', note: 'Thay thế đắt giá cho “improve” trong essay C2.',
+        srs: { interval: 0, ease: 2.5, reps: 0, nextReview: now - 1000 }, createdAt: now - 5*DAY
+      },
+      {
+        id: 'w8', word: 'exacerbate', ipa: '/ɪɡˈzæsərbeɪt/', pos: 'verb', level: 'C1', register: 'Academic & Casual-Smart',
+        vi: 'làm trầm trọng thêm', def: 'To make a problem, bad situation, or negative feeling worse.',
+        example: 'Constant social comparison only exacerbates academic burnout.',
+        root: 'other', family: ['exacerbation (n)'],
+        collocation: 'exacerbate tensions, exacerbate the issue', pattern: 'exacerbate + negative N',
+        idiom: 'add fuel to the fire', note: 'Trái nghĩa trực tiếp với mitigate / ameliorate.',
+        srs: { interval: 2, ease: 2.5, reps: 1, nextReview: now + DAY }, createdAt: now - 5*DAY
+      },
+      {
+        id: 'w9', word: 'paradigm', ipa: '/ˈpærədaɪm/', pos: 'noun', level: 'C1', register: 'Academic',
+        vi: 'hệ hình, khuôn mẫu tư duy', def: 'A typical example, pattern, or worldview of something.',
+        example: 'We need a paradigm shift from rote memorization to active synthesis.',
+        root: 'other', family: ['paradigmatic (adj)'],
+        collocation: 'paradigm shift, dominant paradigm', pattern: 'shift in paradigm',
+        idiom: 'turn the tables / rewrite the playbook', note: 'Cụm kinh điển: paradigm shift.',
+        srs: { interval: 3, ease: 2.6, reps: 2, nextReview: now + 2*DAY }, createdAt: now - 5*DAY
+      },
+      {
+        id: 'w10', word: 'dichotomy', ipa: '/daɪˈkɑːtəmi/', pos: 'noun', level: 'C2', register: 'Academic',
+        vi: 'sự phân đôi đối lập', def: 'A division or contrast between two things that are represented as entirely different.',
+        example: 'There is a false dichotomy between enjoying pop culture and pursuing intellectual depth.',
+        root: 'other', family: ['dichotomous (adj)'],
+        collocation: 'sharp dichotomy, false dichotomy', pattern: 'dichotomy between A and B',
+        idiom: 'black-and-white thinking', note: 'Cụm cực đắt: “a false dichotomy” (ngụy biện nhị nguyên).',
+        srs: { interval: 0, ease: 2.5, reps: 0, nextReview: now - 1000 }, createdAt: now - 4*DAY
+      },
+      {
+        id: 'w11', word: 'idiosyncratic', ipa: '/ˌɪdiəsɪŋˈkrætɪk/', pos: 'adjective', level: 'C2', register: 'Casual-Smart & Literary',
+        vi: 'đặc trưng cá nhân, có nét lập dị thú vị', def: 'Relating to distinctive or quirky habits unique to an individual.',
+        example: 'Every great writer possesses an idiosyncratic cadence.',
+        root: 'other', family: ['idiosyncrasy (n)'],
+        collocation: 'idiosyncratic style, idiosyncratic habit', pattern: 'idiosyncratic to sb',
+        idiom: 'one of a kind', note: 'Nghe tinh tế hơn “weird” hay “unique” khi nói chuyện.',
+        srs: { interval: 0, ease: 2.5, reps: 0, nextReview: now - 1000 }, createdAt: now - 4*DAY
+      },
+      {
+        id: 'w12', word: 'poignant', ipa: '/ˈpɔɪnjənt/', pos: 'adjective', level: 'C1', register: 'Literary & Casual-Smart',
+        vi: 'sâu lắng, chạm đến cảm xúc, day dứt', def: 'Evoking a keen sense of sadness, nostalgia, or emotional depth.',
+        example: 'The documentary ends with a poignant reflection on growing up.',
+        root: 'other', family: ['poignancy (n)', 'poignantly (adv)'],
+        collocation: 'poignant reminder, poignant moment', pattern: 'poignant + N',
+        idiom: 'strike a chord', note: 'Phát âm không đọc chữ g: /ˈpɔɪnjənt/.',
+        srs: { interval: 0, ease: 2.5, reps: 0, nextReview: now - 1000 }, createdAt: now - 3*DAY
+      },
+      {
+        id: 'w13', word: 'circumspect', ipa: '/ˈsɜːrkəmspekt/', pos: 'adjective', level: 'C2', register: 'Formal & Academic',
+        vi: 'thận trọng, kín kẽ, cân nhắc trước sau', def: 'Wary and unwilling to take unnecessary risks.',
+        example: 'Analysts remain circumspect about predicting sudden market rebounds.',
+        root: 'spect', family: ['circumspection (n)', 'perspective (n)', 'introspect (v)'],
+        collocation: 'remain circumspect, circumspect approach', pattern: 'be circumspect about V-ing',
+        idiom: 'tread carefully', note: 'circum (xung quanh) + spect (nhìn) → nhìn quanh cẩn trọng.',
+        srs: { interval: 0, ease: 2.5, reps: 0, nextReview: now - 1000 }, createdAt: now - 3*DAY
+      },
+      {
+        id: 'w14', word: 'ostensible', ipa: '/ɑːˈstensəbl/', pos: 'adjective', level: 'C2', register: 'Academic',
+        vi: 'bề ngoài, tưởng như vậy (nhưng thực tế khác)', def: 'Stated or appearing to be true, though not necessarily so.',
+        example: 'The ostensible reason for the overtime was urgency, yet morale was the real issue.',
+        root: 'other', family: ['ostensibly (adv)'],
+        collocation: 'ostensible purpose, ostensible reason', pattern: 'ostensibly for/to',
+        idiom: 'on the surface', note: 'Rất hay dùng để phản biện tinh tế.',
+        srs: { interval: 0, ease: 2.5, reps: 0, nextReview: now - 1000 }, createdAt: now - 3*DAY
+      },
+      {
+        id: 'w15', word: 'pragmatic', ipa: '/præɡˈmætɪk/', pos: 'adjective', level: 'C1', register: 'Casual-Smart & Academic',
+        vi: 'thực tế, thực dụng theo hướng hiệu quả', def: 'Dealing with things sensibly and realistically rather than theoretically.',
+        example: 'Let’s take a pragmatic approach to hitting C1 within twelve months.',
+        root: 'other', family: ['pragmatism (n)', 'pragmatist (n)', 'pragmatically (adv)'],
+        collocation: 'pragmatic approach, pragmatic solution', pattern: 'take a pragmatic view of',
+        idiom: 'down to earth', note: 'Tích cực hơn “practical” trong bàn luận chiến lược.',
+        srs: { interval: 4, ease: 2.6, reps: 2, nextReview: now + 3*DAY }, createdAt: now - 6*DAY
+      },
+      {
+        id: 'w16', word: 'equilibrium', ipa: '/ˌiːkwɪˈlɪbriəm/', pos: 'noun', level: 'C1', register: 'Academic',
+        vi: 'trạng thái cân bằng (tâm lý/hệ thống)', def: 'A state in which opposing forces or influences are balanced.',
+        example: 'Reclaiming emotional equilibrium requires boundaries around digital noise.',
+        root: 'equi', family: ['equilibrate (v)', 'equity (n)', 'equivocal (adj)'],
+        collocation: 'restore equilibrium, delicate equilibrium', pattern: 'maintain equilibrium between',
+        idiom: 'find one’s footing', note: 'equi (bằng nhau) + libra (cán cân).',
+        srs: { interval: 0, ease: 2.5, reps: 0, nextReview: now - 1000 }, createdAt: now - 2*DAY
+      },
+      {
+        id: 'w17', word: 'bolster', ipa: '/ˈboʊlstər/', pos: 'verb', level: 'C1', register: 'Academic & Business',
+        vi: 'củng cố, tăng cường (niềm tin/lập luận)', def: 'To support, strengthen, or prop up something.',
+        example: 'Reading primary sources will bolster both your vocabulary and critical reasoning.',
+        root: 'other', family: ['bolstered (adj)'],
+        collocation: 'bolster confidence, bolster an argument', pattern: 'bolster sth with sth',
+        idiom: 'back up one’s claim', note: 'Cực kỳ tự nhiên trong IELTS Writing Task 2.',
+        srs: { interval: 0, ease: 2.5, reps: 0, nextReview: now - 1000 }, createdAt: now - 2*DAY
+      },
+      {
+        id: 'w18', word: 'cathartic', ipa: '/kəˈθɑːrtɪk/', pos: 'adjective', level: 'C1', register: 'Casual-Smart & Literary',
+        vi: 'giải tỏa cảm xúc mạnh, nhẹ lòng', def: 'Providing psychological relief through the open expression of strong emotions.',
+        example: 'Attending a live concert can feel deeply cathartic after exam season.',
+        root: 'other', family: ['catharsis (n)'],
+        collocation: 'cathartic experience, cathartic release', pattern: 'prove cathartic for sb',
+        idiom: 'get something off one’s chest', note: 'Từ bản xứ rất hay dùng khi nói về âm nhạc, viết lách, tâm sự.',
+        srs: { interval: 0, ease: 2.5, reps: 0, nextReview: now - 1000 }, createdAt: now - 2*DAY
+      },
+      {
+        id: 'w19', word: 'deconstruct', ipa: '/ˌdiːkənˈstrʌkt/', pos: 'verb', level: 'C1', register: 'Academic',
+        vi: 'phân tích sâu, giải cấu trúc', def: 'To break down a concept, text, or argument into its underlying assumptions.',
+        example: 'In the podcast, they deconstruct how perfectionism masquerades as ambition.',
+        root: 'struct', family: ['construct (v)', 'infrastructure (n)', 'structural (adj)'],
+        collocation: 'deconstruct a myth, deconstruct an argument', pattern: 'deconstruct sth into',
+        idiom: 'peel back the layers', note: 'de (tháo rời) + construct (xây dựng).',
+        srs: { interval: 0, ease: 2.5, reps: 0, nextReview: now - 1000 }, createdAt: now - 2*DAY
+      },
+      {
+        id: 'w20', word: 'conducive', ipa: '/kənˈduːsɪv/', pos: 'adjective', level: 'C1', register: 'Academic & Formal',
+        vi: 'có lợi, tạo điều kiện thuận lợi cho', def: 'Making a certain situation or outcome likely or possible.',
+        example: 'A minimalist workspace is far more conducive to sustained deep focus.',
+        root: 'duct', family: ['conduct (v)', 'deduce (v)', 'induce (v)'],
+        collocation: 'conducive environment, conducive to learning', pattern: 'be conducive to + N/V-ing',
+        idiom: 'pave the way for', note: 'Lưu ý: “to” ở đây là giới từ → cộng N hoặc V-ing!',
+        srs: { interval: 0, ease: 2.5, reps: 0, nextReview: now - 1000 }, createdAt: now - 2*DAY
+      },
+      {
+        id: 'w21', word: 'purport', ipa: '/pərˈpɔːrt/', pos: 'verb', level: 'C2', register: 'Academic',
+        vi: 'tự nhận là, có vẻ như nhằm mục đích', def: 'To appear or claim to be or do something, especially falsely.',
+        example: 'Many apps purport to boost productivity while actually harvesting attention.',
+        root: 'port', family: ['purported (adj)', 'purportedly (adv)', 'import (v)'],
+        collocation: 'purport to be, purported benefits', pattern: 'purport to + V',
+        idiom: 'claim on paper', note: 'pur (về phía trước) + port (mang ra) → trưng ra danh nghĩa.',
+        srs: { interval: 0, ease: 2.5, reps: 0, nextReview: now - 1000 }, createdAt: now - 1*DAY
+      },
+      {
+        id: 'w22', word: 'vindicate', ipa: '/ˈvɪndɪkeɪt/', pos: 'verb', level: 'C2', register: 'Academic & Formal',
+        vi: 'chứng minh là đúng, minh oan', def: 'To clear someone of blame or prove that a belief or decision was justified.',
+        example: 'Her long-term patience was finally vindicated by the research outcome.',
+        root: 'dict', family: ['vindication (n)', 'contradict (v)', 'dictum (n)'],
+        collocation: 'fully vindicated, vindicate a theory', pattern: 'be vindicated by sth',
+        idiom: 'prove the doubters wrong', note: 'Rất đắt khi kể về việc kiên định với con đường đúng.',
+        srs: { interval: 0, ease: 2.5, reps: 0, nextReview: now - 1000 }, createdAt: now - 1*DAY
+      },
+      {
+        id: 'w23', word: 'zeitgeist', ipa: '/ˈzaɪtɡaɪst/', pos: 'noun', level: 'C2', register: 'Cultural & Academic',
+        vi: 'tinh thần của thời đại', def: 'The defining spirit or mood of a particular period of history.',
+        example: 'Quiet luxury briefly captured the cultural zeitgeist across social media.',
+        root: 'other', family: ['ethos (n)', 'milieu (n)'],
+        collocation: 'capture the zeitgeist, shape the zeitgeist', pattern: 'the zeitgeist of + era',
+        idiom: 'sign of the times', note: 'Từ gốc Đức được giới học thuật & tạp chí Anh Mỹ dùng cực nhiều.',
+        srs: { interval: 0, ease: 2.5, reps: 0, nextReview: now - 1000 }, createdAt: now - 1*DAY
+      },
+      {
+        id: 'w24', word: 'nonchalant', ipa: '/ˌnɑːnʃəˈlɑːnt/', pos: 'adjective', level: 'C1', register: 'Casual-Smart & Literary',
+        vi: 'thản nhiên, ung dung, tỏ ra không bận tâm', def: 'Feeling or appearing casually calm and relaxed.',
+        example: 'Despite intense peer pressure, he maintained a remarkably nonchalant demeanor.',
+        root: 'other', family: ['nonchalance (n)', 'nonchalantly (adv)'],
+        collocation: 'nonchalant shrug, nonchalant attitude', pattern: 'seem nonchalant about sth',
+        idiom: 'cool as a cucumber', note: 'Dùng rất hay trong văn miêu tả và nói chuyện tự nhiên.',
+        srs: { interval: 0, ease: 2.5, reps: 0, nextReview: now - 1000 }, createdAt: now - 1*DAY
+      },
+    ];
+
+    const LIBRARY_ITEMS = [
+      { id: 'l1', type: 'collocation', level: 'C1', term: 'intellectual stagnation', vi: 'sự trì trệ về mặt tư duy', desc: 'A state where mental growth slows down due to comfort or lack of challenge.', example: 'Surrounding yourself with echo chambers breeds intellectual stagnation.' },
+      { id: 'l2', type: 'collocation', level: 'C2', term: 'parasocial devotion', vi: 'sự gắn bó/tôn sùng một chiều (với idol)', desc: 'Intense one-sided emotional attachment directed toward a public figure.', example: 'Modern fandoms blur the boundary between admiration and parasocial devotion.' },
+      { id: 'l3', type: 'collocation', level: 'C1', term: 'mitigate the fallout', vi: 'giảm thiểu hệ lụy tiêu cực', desc: 'Reduce the harmful consequences after a crisis or mistake.', example: 'Transparent communication helped mitigate the fallout of the controversy.' },
+      { id: 'l4', type: 'collocation', level: 'C2', term: 'pervasive conformity', vi: 'sự chạy theo số đông lan rộng', desc: 'Widespread pressure to mirror the beliefs or behaviors of a group.', example: 'Algorithms subtly reward pervasive conformity over original dissent.' },
+      { id: 'l5', type: 'pattern', level: 'C1', term: 'beit / albeit + adj/adv/NP', vi: 'mặc dù, dù rằng (ngắn gọn, học thuật)', desc: 'Adds a concise concession without opening a full finite clause.', example: 'The experiment succeeded, albeit at a considerable cost.' },
+      { id: 'l6', type: 'pattern', level: 'C2', term: 'all the more + adj (for/because)', vi: 'càng trở nên ... hơn nữa', desc: 'Emphasizes that a reason strengthens an already existing quality.', example: 'Her triumph was all the more remarkable given the skepticism she faced.' },
+      { id: 'l7', type: 'pattern', level: 'C2', term: 'far from + V-ing / adj', vi: 'không những không ... mà còn ngược lại', desc: 'Strongly denies an assumption and introduces the opposite reality.', example: 'Far from diminishing his ambition, the setback sharpened his focus.' },
+      { id: 'l8', type: 'pattern', level: 'C1', term: 'in tandem with + N', vi: 'song hành cùng với', desc: 'Occurring together or advancing in close coordination.', example: 'Technical fluency should evolve in tandem with emotional intelligence.' },
+      { id: 'l9', type: 'idiom', level: 'C2', term: 'move the needle', vi: 'tạo ra sự khác biệt đáng kể', desc: 'Produce a noticeable, measurable effect on a situation.', example: 'Passive scrolling rarely moves the needle on active vocabulary recall.' },
+      { id: 'l10', type: 'idiom', level: 'C1', term: 'read the room', vi: 'quan sát và nắm bắt không khí/tâm lý đám đông', desc: 'Understand the mood and unspoken expectations of people around you.', example: 'Strong communicators know how to read the room before speaking.' },
+      { id: 'l11', type: 'idiom', level: 'C2', term: 'rest on one’s laurels', vi: 'ngủ quên trên chiến thắng', desc: 'Become complacent because of past achievements and stop striving.', example: 'If you rest on your laurels, progress inevitably plateaus.' },
+      { id: 'l12', type: 'idiom', level: 'C1', term: 'double-edged sword', vi: 'con dao hai lưỡi', desc: 'Something that carries both significant advantages and serious risks.', example: 'Hyper-connectivity is a double-edged sword for ambitious learners.' },
+    ];
+
+    // Advanced C1-C2 Grammar Bank
+    const GRAMMAR_ITEMS = [
+      {
+        id: 'g1', category: 'Concession (Nhượng bộ)', level: 'C1–C2', title: 'albeit + adj / adv / noun phrase',
+        nuance: 'Thay thế tinh gọn cho “although S + V”. Nghe sắc sảo trong cả bài luận lẫn hội thoại thông minh.',
+        formula: 'Main clause, albeit + adj / adv / prepositional phrase / NP',
+        examples: [
+          'The novel delivers a profound critique of ambition, albeit occasionally dense.',
+          'They reached an agreement, albeit reluctantly.',
+        ],
+        mistake: '❌ albeit he was tired  →  ✅ albeit tired / albeit somewhat exhausted',
+        practice: { prompt: 'He kept refining the draft, ____ slowly.', answer: 'albeit', hint: 'Từ nhượng bộ C1 chỉ đi với trạng từ “slowly”' }
+      },
+      {
+        id: 'g2', category: 'Concession (Nhượng bộ)', level: 'C2', title: 'Much as + S + V, ...',
+        nuance: 'Diễn tả sự nhượng bộ mạnh và lịch sự hơn “although”. Đặc biệt phổ biến với các động từ cảm xúc/quan điểm (admire, want, appreciate).',
+        formula: 'Much as + S + V (respect/admire/like/try), main clause',
+        examples: [
+          'Much as I admire his composure, I cannot endorse such an equivocal stance.',
+          'Much as we crave instant validation, deep mastery demands quiet patience.',
+        ],
+        mistake: '❌ Much as I admire him, but I disagree. → ✅ Bỏ “but”.',
+        practice: { prompt: '____ as I respect her vision, the timeline feels unrealistic.', answer: 'Much', hint: 'Cấu trúc nhượng bộ đứng đầu câu với “as”' }
+      },
+      {
+        id: 'g3', category: 'Inversion (Đảo ngữ)', level: 'C2', title: 'Little did + S + V / Never have + S + P2',
+        nuance: 'Tạo hiệu ứng nhấn mạnh kịch tính và văn phong học thuật sang trọng.',
+        formula: 'Negative/Restrictive adverb + Auxiliary + S + Main V',
+        examples: [
+          'Little did she realize that leaving her comfort zone would redefine her trajectory.',
+          'Seldom does genuine growth occur in environments engineered purely for applause.',
+        ],
+        mistake: '❌ Never I have seen... → ✅ Never have I seen...',
+        practice: { prompt: 'Little ____ they know how deeply peer pressure shaped their choices.', answer: 'did', hint: 'Trợ động từ quá khứ đơn dùng trong đảo ngữ' }
+      },
+      {
+        id: 'g4', category: 'Conditionals & Subjunctive', level: 'C2', title: 'Were + S + to V / Had + S + P2',
+        nuance: 'Đảo ngữ câu điều kiện loại 2 và 3 — loại bỏ “if” để tăng độ trang trọng.',
+        formula: 'Were + S + to V, S + would V  |  Had it not been for + N, S + would have P2',
+        examples: [
+          'Were you to adopt a more pragmatic mindset, burnout would feel far less inevitable.',
+          'Had it not been for a candid mentor, I would have succumbed to complacency.',
+        ],
+        mistake: '❌ Were I would know... → ✅ Were I to know...',
+        practice: { prompt: '____ I to start over today, I would prioritize active reading.', answer: 'Were', hint: 'Đảo ngữ điều kiện loại 2' }
+      },
+      {
+        id: 'g5', category: 'Emphasis (Nhấn mạnh)', level: 'C1–C2', title: 'What strikes me most is ... / It is not until ... that ...',
+        nuance: 'Cấu trúc câu chẻ (cleft) giúp định hướng sự chú ý của người nghe/đọc vào luận điểm chính.',
+        formula: 'What + S + V + is (that) + clause  |  Not until + time/clause + aux + S + V',
+        examples: [
+          'What strikes me most about idol culture is the quiet longing for belonging behind it.',
+          'It was not until she embraced discomfort that her fluency truly accelerated.',
+        ],
+        mistake: '❌ Not until late he realized... → ✅ Not until late did he realize...',
+        practice: { prompt: '____ strikes me most is how subtle conformity can be.', answer: 'What', hint: 'Từ để hỏi mở đầu câu chẻ pseudo-cleft' }
+      },
+      {
+        id: 'g6', category: 'Discourse Framing', level: 'C2', title: 'Be that as it may, ... / Far from + V-ing',
+        nuance: '“Be that as it may” dùng để thừa nhận ý trước nhưng vẫn giữ lập trường. “Far from” bác bỏ mạnh mẽ giả định ngược lại.',
+        formula: 'Be that as it may, main clause  |  Far from + V-ing/adj, main clause',
+        examples: [
+          'Academic pressure can sharpen discipline. Be that as it may, chronic exhaustion erodes curiosity.',
+          'Far from isolating us, selective solitude often restores intellectual equilibrium.',
+        ],
+        mistake: '❌ Far from to help, it hurt. → ✅ Far from helping, it hurt.',
+        practice: { prompt: 'Far from ____ confidence, constant comparison erodes it.', answer: 'building', hint: 'V-ing của từ “build” sau “Far from”' }
+      },
+    ];
+
+    // Academic Articles & Podcasts on Relatable Modern Topics
+    const MEDIA_ARTICLES = [
+      {
+        id: 'art1', kind: 'article', readTime: '4 phút đọc', level: 'C2', tag: 'Motivational',
+        title: 'If You’re the Smartest Person in the Room, You’re in the Wrong Room',
+        subtitle: 'Why intellectual humility is the quiet catalyst behind extraordinary trajectories.',
+        paragraphs: [
+          'There is a seductive comfort in being the most knowledgeable voice at the table. Admiration feels immediate, answers arrive effortlessly, and validation requires scarcely any risk. Yet, [[albeit]] reassuring in the short term, that comfort quietly breeds [[intellectual stagnation]]. When no one in your immediate circle challenges your assumptions, your mind mistakes familiarity for mastery.',
+          'Much as we prize competence, genuine elevation demands proximity to people whose [[caliber]] humbles us. Entering a room where you feel momentarily outmatched is not an indictment of your ability; rather, it is the [[quintessential]] marker of an ambitious trajectory. You begin to absorb sharper mental models, more [[nuanced]] articulation, and higher standards of rigor almost by osmosis.',
+          'To be [[cognizant]] of your own blind spots is therefore a competitive advantage. Far from diminishing your confidence, seeking smarter peers helps [[bolster]] it on sturdier foundations. Choose environments that refuse to let you [[rest on one’s laurels]]—where curiosity outweighs ego, and where growth feels uncomfortable precisely because it is real.'
+        ],
+        glossary: {
+          'albeit': { ipa: '/ˌɔːlˈbiːɪt/', vi: 'mặc dù, dù rằng', def: 'Even though; used before a concise adj/adv/phrase.' },
+          'intellectual stagnation': { ipa: '/ˌɪntəˈlektʃuəl stæɡˈneɪʃn/', vi: 'sự trì trệ tư duy', def: 'Lack of mental growth caused by staying in comfort zones.' },
+          'caliber': { ipa: '/ˈkælɪbər/', vi: 'tầm vóc, đẳng cấp, năng lực', def: 'The quality or level of someone’s ability.' },
+          'quintessential': { ipa: '/ˌkwɪntɪˈsenʃl/', vi: 'điển hình hoàn hảo nhất', def: 'Representing the finest or most typical example.' },
+          'nuanced': { ipa: '/ˈnuːɑːnst/', vi: 'tinh tế, đa chiều', def: 'Characterized by subtle shades of meaning.' },
+          'cognizant': { ipa: '/ˈkɑːɡnɪzənt/', vi: 'nhận thức rõ', def: 'Fully aware or mindful of something.' },
+          'bolster': { ipa: '/ˈboʊlstər/', vi: 'củng cố, tăng cường', def: 'Support or strengthen an idea, confidence, or structure.' },
+          'rest on one’s laurels': { ipa: '/rest ɑːn wʌnz ˈlɔːrəlz/', vi: 'ngủ quên trên chiến thắng', def: 'Stop trying hard because of past success.' },
+        }
+      },
+      {
+        id: 'art2', kind: 'article', readTime: '4 phút đọc', level: 'C1–C2', tag: 'Peer Pressure',
+        title: 'The Quiet Tyranny of Peer Pressure in the Hyper-Connected Era',
+        subtitle: 'Conformity no longer shouts in schoolyards; it whispers through curated feeds.',
+        paragraphs: [
+          'Traditional accounts portray peer pressure as loud coercion. Today, however, its mechanisms are far more [[ostensible]]ly benign—and therefore more pervasive. Surrounded by [[ubiquitous]] highlight reels, young adults internalize silent scripts dictating which milestones count as impressive, which lifestyles signal status, and which opinions invite applause.',
+          'What makes digital conformity so difficult to resist is its [[dichotomy]]: it masquerades as community while subtly eroding individual autonomy. Stepping out of line rarely triggers dramatic exile; it simply risks feeling invisible. Consequently, even capable thinkers sometimes adopt [[equivocal]] stances merely to avoid friction.',
+          'Reclaiming agency does not require cynical withdrawal. It calls for a [[pragmatic]] pause before every impulse—asking whether a goal reflects genuine desire or borrowed urgency. Cultivating a slightly [[nonchalant]] detachment from fleeting social scores allows intrinsic ambition to breathe again.'
+        ],
+        glossary: {
+          'ostensible': { ipa: '/ɑːˈstensəbl/', vi: 'bề ngoài tưởng như vậy', def: 'Appearing to be true though not necessarily so.' },
+          'ubiquitous': { ipa: '/juːˈbɪkwɪtəs/', vi: 'phổ biến khắp nơi', def: 'Found everywhere simultaneously.' },
+          'dichotomy': { ipa: '/daɪˈkɑːtəmi/', vi: 'sự đối lập phân đôi', def: 'A sharp contrast between two opposing forces.' },
+          'equivocal': { ipa: '/ɪˈkwɪvəkl/', vi: 'mập mờ, nước đôi', def: 'Ambiguous or intentionally non-committal.' },
+          'pragmatic': { ipa: '/præɡˈmætɪk/', vi: 'thực tế, hiệu quả', def: 'Guided by sensible, realistic judgment.' },
+          'nonchalant': { ipa: '/ˌnɑːnʃəˈlɑːnt/', vi: 'thản nhiên, điềm nhiên', def: 'Calmly indifferent or relaxed under pressure.' },
+        }
+      },
+      {
+        id: 'art3', kind: 'article', readTime: '5 phút đọc', level: 'C2', tag: 'Academic Pressure',
+        title: 'Burnout Dressed as Ambition: Reclaiming Academic Curiosity',
+        subtitle: 'A paradigm shift from relentless perfectionism toward sustainable intellectual vigor.',
+        paragraphs: [
+          'Across elite classrooms, exhaustion is frequently romanticized as proof of dedication. Yet chronic sleeplessness does not signify intellectual depth; it steadily [[exacerbate]]s cognitive fatigue and narrows creative sightlines. When grades become the sole currency of self-worth, learning loses its intrinsic joy.',
+          'What is urgently needed is a [[paradigm]] shift. Studying in environments that are [[conducive]] to reflection—rather than frantic comparison—helps students [[ameliorate]] perfectionistic dread. High standards remain valuable, [[albeit]] only when anchored in curiosity rather than fear of inadequacy.',
+          'Sustainable excellence relies on [[equilibrium]]. Rest is not the antithesis of ambition; it is the biological architecture that allows complex knowledge to consolidate. Far from slowing you down, disciplined recovery ensures your sharpest thinking remains available when it matters most.'
+        ],
+        glossary: {
+          'exacerbate': { ipa: '/ɪɡˈzæsərbeɪt/', vi: 'làm trầm trọng thêm', def: 'Make a negative condition or feeling worse.' },
+          'paradigm': { ipa: '/ˈpærədaɪm/', vi: 'hệ hình, khuôn mẫu tư duy', def: 'A fundamental model or worldview.' },
+          'conducive': { ipa: '/kənˈduːsɪv/', vi: 'tạo điều kiện thuận lợi', def: 'Helping bring about a positive result.' },
+          'ameliorate': { ipa: '/əˈmiːliəreɪt/', vi: 'cải thiện, làm dịu bớt', def: 'Make an unsatisfactory situation better.' },
+          'albeit': { ipa: '/ˌɔːlˈbiːɪt/', vi: 'dù rằng', def: 'Although; even though.' },
+          'equilibrium': { ipa: '/ˌiːkwɪˈlɪbriəm/', vi: 'trạng thái cân bằng', def: 'Mental or systemic balance.' },
+        }
+      },
+      {
+        id: 'art4', kind: 'article', readTime: '4 phút đọc', level: 'C1–C2', tag: 'Idol Culture',
+        title: 'Parasocial Devotion: Why We Project Our Aspirations onto Idols',
+        subtitle: 'Deconstructing modern fandoms with empathy rather than condescension.',
+        paragraphs: [
+          'Critics often dismiss fandoms as superficial escapism, yet doing so misses a remarkably [[poignant]] human truth. Public figures frequently serve as mirrors onto which audiences project courage, discipline, or self-reinvention. For listeners navigating stressful transitions, supporting an idol can feel genuinely [[cathartic]].',
+          'Still, it is wise to [[deconstruct]] the economics behind modern celebrity. Platforms [[purport]] to offer intimacy while carefully curating every frame—capturing the cultural [[zeitgeist]] through algorithmic storytelling. Recognizing this artifice does not ruin the music; it simply protects your emotional clarity.',
+          'Admirers who remain [[circumspect]] enjoy the best of both worlds: drawing inspiration from an artist’s relentless craft without surrendering their own identity. That balance transforms passive fandom into active motivation.'
+        ],
+        glossary: {
+          'poignant': { ipa: '/ˈpɔɪnjənt/', vi: 'sâu lắng, chạm đến cảm xúc', def: 'Deeply moving or emotionally resonant.' },
+          'cathartic': { ipa: '/kəˈθɑːrtɪk/', vi: 'giải tỏa cảm xúc', def: 'Providing strong psychological release.' },
+          'deconstruct': { ipa: '/ˌdiːkənˈstrʌkt/', vi: 'giải cấu trúc, phân tích sâu', def: 'Break down underlying assumptions or mechanics.' },
+          'purport': { ipa: '/pərˈpɔːrt/', vi: 'tự nhận là, trưng ra vẻ như', def: 'Claim or appear to be something, often selectively.' },
+          'zeitgeist': { ipa: '/ˈzaɪtɡaɪst/', vi: 'tinh thần thời đại', def: 'The defining mood or spirit of an era.' },
+          'circumspect': { ipa: '/ˈsɜːrkəmspekt/', vi: 'thận trọng, tỉnh táo', def: 'Careful and discerning before committing.' },
+        }
+      },
+    ];
+
+    const PODCAST_EPISODES = [
+      {
+        id: 'pod1', level: 'C2', duration: '03:20', host: 'Dr. Clara & Minh', tag: 'Imposter Syndrome',
+        title: 'EP. 01 · Feeling Like a Fraud in High-Achieving Spaces',
+        lines: [
+          { speaker: 'Clara', text: 'Welcome back to LexiForge Audio. Today we are unpacking why capable learners often doubt their own competence.' },
+          { speaker: 'Minh', text: 'It feels remarkably ubiquitous among university students, albeit rarely admitted aloud.' },
+          { speaker: 'Clara', text: 'Precisely. Much as we intellectually know everyone struggles, social feeds project an ostensible effortlessness that exacerbates self-doubt.' },
+          { speaker: 'Minh', text: 'So if you are the smartest person in the room, you might be in the wrong room—yet stepping into a sharper room triggers imposter feelings.' },
+          { speaker: 'Clara', text: 'That is the quintessential paradox of ambition. Treat discomfort as data, not a verdict on your worth.' },
+        ]
+      },
+      {
+        id: 'pod2', level: 'C1–C2', duration: '02:55', host: 'Alex & Linh', tag: 'Idol & Attention',
+        title: 'EP. 02 · Ephemeral Trends vs. Timeless Craft',
+        lines: [
+          { speaker: 'Alex', text: 'Have you noticed how quickly cultural moments vanish? Fame today feels extraordinarily ephemeral.' },
+          { speaker: 'Linh', text: 'Completely. Platforms purport to champion authenticity, yet they often incentivize rapid conformity.' },
+          { speaker: 'Alex', text: 'Still, watching an idol refine their craft over years can be deeply cathartic and motivating for fans.' },
+          { speaker: 'Linh', text: 'Agreed. The key is avoiding a false dichotomy—you can appreciate pop culture while cultivating rigorous intellectual taste.' },
+        ]
+      },
+    ];
+
+    const BOT_WORD_POOL = [
+      'ubiquitous','ephemeral','albeit','cognizant','equivocal','quintessential','ameliorate','exacerbate','paradigm','dichotomy','idiosyncratic','poignant','circumspect','ostensible','pragmatic','equilibrium','bolster','cathartic','deconstruct','conducive','purport','vindicate','zeitgeist','nonchalant',
+      'apple','anchor','artist','action','bridge','bright','balance','breeze','create','change','circle','clever','dream','dance','direct','depth','energy','enjoy','expand','effort','forest','future','focus','fluent','garden','growth','galaxy','genius','honest','harbor','horizon','habit','island','impact','inspire','ideal','journey','joyful','jungle','junior','knight','knowledge','kindness','kettle','listen','launch','ladder','legacy','mirror','moment','memory','motion','nature','native','novel','nectar','ocean','orange','origin','option','planet','power','pencil','phrase','quiet','quest','quick','quality','river','reason','rhythm','reward','silver','smile','spring','story','travel','target','talent','theory','unique','update','useful','uplift','valley','vision','voyage','vivid','window','wonder','wisdom','winter','yellow','youth','zenith','zero','zealous',
+      'ability','achieve','acquire','adapt','advice','affect','agenda','agree','alert','allow','alone','alter','amaze','angle','annual','answer','appear','apply','argue','arise','arrange','arrive','aspect','assess','assist','assume','attach','attain','attend','author','autumn','avoid','aware',
+      'resilient','eloquent','perseverance','ambitious','curiosity','serendipity','meticulous','tenacious','nuance','tacit','salient','candid','vicarious','mitigate','anachronism','altruism','empathy','synthesis','catalyst','trajectory','autonomy','rigor','integrity','humility','lucid','astute','versatile','ardent','adept','fervent'
+    ];
+
+    const OFFLINE_DICT = {
+      ubiquitous: { ipa: '/juːˈbɪkwɪtəs/', pos: 'adjective', vi: 'phổ biến khắp nơi', def: 'Present, appearing, or found everywhere.', example: 'Smartphones have become ubiquitous in modern classrooms.', synonyms: ['omnipresent', 'pervasive', 'universal'] },
+      ephemeral: { ipa: '/ɪˈfemərəl/', pos: 'adjective', vi: 'phù du, thoáng qua', def: 'Lasting for a very short time.', example: 'Fame built on memes is often ephemeral.', synonyms: ['fleeting', 'transient', 'short-lived'] },
+      albeit: { ipa: '/ˌɔːlˈbiːɪt/', pos: 'conjunction', vi: 'mặc dù, dù rằng', def: 'Even though; used before a concise phrase.', example: 'He accepted the offer, albeit reluctantly.', synonyms: ['although', 'though', 'even if'] },
+      resilient: { ipa: '/rɪˈzɪljənt/', pos: 'adjective', vi: 'kiên cường, hồi phục nhanh', def: 'Able to recover quickly from difficult conditions.', example: 'Resilient learners treat failure as feedback.', synonyms: ['adaptable', 'tough', 'buoyant'] },
+      eloquent: { ipa: '/ˈeləkwənt/', pos: 'adjective', vi: 'hùng biện, lưu loát sâu sắc', def: 'Fluent or persuasive in speaking or writing.', example: 'She delivered an eloquent defense of academic freedom.', synonyms: ['articulate', 'expressive', 'persuasive'] },
+      serendipity: { ipa: '/ˌserənˈdɪpəti/', pos: 'noun', vi: 'sự tình cờ may mắn', def: 'Finding valuable things by chance.', example: 'Discovering that book was pure serendipity.', synonyms: ['fortune', 'luck', 'chance'] },
+    };
+
+    const OFFLINE_TRANSLATE = {
+      'albeit': 'mặc dù, dù rằng',
+      'intellectual humility': 'sự khiêm tốn về mặt trí tuệ',
+      'if you are the smartest person in the room, you are in the wrong room': 'Nếu bạn là người thông minh nhất trong phòng, bạn đang ở nhầm phòng rồi',
+      'peer pressure': 'áp lực đồng trang lứa',
+      'academic pressure': 'áp lực học tập',
+      'practice makes perfect': 'có công mài sắt có ngày nên kim',
+      'xin chào': 'hello',
+      'cơ hội': 'opportunity',
+      'kiên trì': 'perseverance',
+    };
+
+    // =========================================================================
+    // AUDIO & SPEECH
+    // =========================================================================
+    let audioCtx = null;
+    function playSfx(type) {
+      if (!state.settings.sound) return;
+      try {
+        if (!audioCtx && (window.AudioContext || window.webkitAudioContext)) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (!audioCtx) return;
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const t = audioCtx.currentTime;
+        const o = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        o.connect(g); g.connect(audioCtx.destination);
+        if (type === 'flip') {
+          o.type = 'sine'; o.frequency.setValueAtTime(420, t); o.frequency.exponentialRampToValueAtTime(660, t + 0.08);
+          g.gain.setValueAtTime(0.06, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.09);
+          o.start(t); o.stop(t + 0.1);
+        } else if (type === 'correct' || type === 'coin') {
+          o.type = 'triangle'; o.frequency.setValueAtTime(type === 'coin' ? 880 : 523, t); o.frequency.setValueAtTime(type === 'coin' ? 1318 : 784, t + 0.07);
+          g.gain.setValueAtTime(0.09, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.22);
+          o.start(t); o.stop(t + 0.24);
+        } else if (type === 'wrong') {
+          o.type = 'sawtooth'; o.frequency.setValueAtTime(210, t); o.frequency.linearRampToValueAtTime(140, t + 0.16);
+          g.gain.setValueAtTime(0.06, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.2);
+          o.start(t); o.stop(t + 0.22);
+        } else if (type === 'win') {
+          [523, 659, 784, 1046].forEach((f, i) => {
+            const osc = audioCtx.createOscillator(); const gn = audioCtx.createGain();
+            osc.type = 'triangle'; osc.connect(gn); gn.connect(audioCtx.destination);
+            osc.frequency.setValueAtTime(f, t + i * 0.08);
+            gn.gain.setValueAtTime(0.08, t + i * 0.08); gn.gain.exponentialRampToValueAtTime(0.001, t + i * 0.08 + 0.25);
+            osc.start(t + i * 0.08); osc.stop(t + i * 0.08 + 0.28);
+          });
+        }
+      } catch (e) {}
+    }
+
+    function speakText(text, lang, rate = 0.94, onEnd = null) {
+      if (!('speechSynthesis' in window)) {
+        showToast('Trình duyệt không hỗ trợ đọc giọng nói.', 'warning');
+        if (onEnd) onEnd();
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = lang || state.settings.voiceLang || 'en-US';
+        u.rate = rate;
+        if (onEnd) u.onend = onEnd;
+        window.speechSynthesis.speak(u);
+      } catch (e) { if (onEnd) onEnd(); }
+    }
+
+    // =========================================================================
+    // STATE
+    // =========================================================================
+    function getTodayStr() { return new Date().toISOString().slice(0, 10); }
+
+    function getDefaultState() {
+      const today = new Date();
+      const history = [];
+      for (let i = 6; i >= 1; i--) {
+        const d = new Date(today); d.setDate(d.getDate() - i);
+        history.push({ date: d.toISOString().slice(0, 10), reviewed: [7, 11, 5, 14, 9, 10][6 - i] });
+      }
+      history.push({ date: getTodayStr(), reviewed: 3 });
+
+      return {
+        userName: 'Scholar',
+        coins: 180, xp: 180, rp: 60, streak: 4,
+        lastActiveDate: getTodayStr(), todayReviewed: 3, dailyGoal: 12,
+        streakFreeze: 1, hintTokens: 3, coinBoosterMatches: 0,
+        avatar: 'grad', unlockedAvatars: ['grad'],
+        theme: 'obsidian', unlockedThemes: ['obsidian', 'aurora', 'cream'],
+        customBg: '', customAccent: '',
+        quotes: [...DEFAULT_QUOTES], activeQuoteIndex: 0, quotePackUnlocked: false,
+        settings: { sound: true, voiceLang: 'en-US', reminderEnabled: true, reminderMinutes: 15 },
+        words: JSON.parse(JSON.stringify(SEED_WORDS)),
+        history,
+        arenaStats: { wins: 0, losses: 0, bestChain: 0, notebookUsed: 0 },
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return getDefaultState();
+        const p = JSON.parse(raw);
+        const d = getDefaultState();
+        return {
+          ...d, ...p,
+          settings: { ...d.settings, ...(p.settings || {}) },
+          arenaStats: { ...d.arenaStats, ...(p.arenaStats || {}) },
+          words: Array.isArray(p.words) && p.words.length ? p.words : d.words,
+          quotes: Array.isArray(p.quotes) && p.quotes.length ? p.quotes : d.quotes,
+        };
+      } catch (e) { return getDefaultState(); }
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    let state = loadState();
+    let currentTab = 'overview'; // overview | studio | lexicon | grammar | media | arena | shop
+    let lexSubTab = 'notebook';  // notebook | roots | library | dictionary
+    let mediaState = { sub: 'articles', selectedArticle: 'art1', selectedPodcast: 'pod1', playingLine: -1, isPlaying: false, speed: 0.95 };
+    let grammarState = { cat: 'all', revealed: {}, answers: {} };
+    let flashState = { mode: 'flashcard', filter: 'due', queue: [], index: 0, flipped: false, showHint: false, quizQ: null, quizAns: null, score: 0, total: 0 };
+    let nbState = { search: '', level: 'all', root: 'all', sort: 'newest' };
+    let rootState = { selected: 'spect' };
+    let libState = { type: 'all', search: '' };
+    let dictState = { tab: 'dict', query: 'ubiquitous', result: { word: 'ubiquitous', ...OFFLINE_DICT.ubiquitous, source: 'C1–C2 Vault (Offline)' }, loading: false, error: '', transDir: 'en-vi', transInput: 'If you are the smartest person in the room, you are in the wrong room', transOutput: '', transLoading: false };
+    let arenaState = { active: false, mode: 'ranked', botDiff: 'normal', p1Name: 'Bạn', p2Name: 'Người chơi 2', turn: 'p1', chain: [], used: new Set(), requiredLetter: '', timer: 18, maxTimer: 18, intervalId: null, botTimeoutId: null, p1Score: 0, p2Score: 0, matchNotebookCount: 0, strictCheck: false, feedback: '', result: null };
+    let dashboardChart = null;
+    let reminderTimer = null;
+
+    // =========================================================================
+    // HELPERS
+    // =========================================================================
+    function esc(s) {
+      return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+    }
+    function getDueWords() { const t = Date.now(); return state.words.filter(w => !w.srs || w.srs.nextReview <= t); }
+    function getMasteredCount() { return state.words.filter(w => w.srs && w.srs.reps >= 2 && w.srs.interval >= 3).length; }
+    function getRank(rp) {
+      let current = RANKS[0], next = RANKS[1] || null;
+      for (let i = 0; i < RANKS.length; i++) {
+        if (rp >= RANKS[i].minRP) { current = RANKS[i]; next = RANKS[i + 1] || null; }
+      }
+      return { current, next };
+    }
+    function formatInterval(days) {
+      if (days <= 0) return 'Ngay bây giờ';
+      if (days < 1) return `${Math.max(1, Math.round(days * 24))} giờ`;
+      if (days === 1) return '1 ngày';
+      if (days < 30) return `${Math.round(days)} ngày`;
+      return `${(days / 30).toFixed(1)} tháng`;
+    }
+    function recordDailyActivity(n = 1) {
+      const today = getTodayStr();
+      if (state.lastActiveDate !== today) {
+        const diff = Math.round((new Date(today) - new Date(state.lastActiveDate)) / DAY);
+        if (diff === 1) state.streak += 1;
+        else if (diff > 1 && state.streakFreeze > 0) { state.streakFreeze -= 1; showToast('❄️ Đã dùng khiên bảo vệ Streak!', 'info'); }
+        else if (diff > 1) state.streak = 1;
+        state.todayReviewed = 0; state.lastActiveDate = today;
+      }
+      state.todayReviewed += n;
+      let e = state.history.find(h => h.date === today);
+      if (!e) { e = { date: today, reviewed: 0 }; state.history.push(e); if (state.history.length > 14) state.history.shift(); }
+      e.reviewed += n;
+    }
+    function addCoins(amount, msg) {
+      state.coins += amount; updateHUD();
+      if (msg) showToast(`+${amount} 🪙 ${msg}`, 'coin');
+    }
+    function fireConfetti() { if (typeof confetti === 'function') confetti({ particleCount: 70, spread: 70, origin: { y: 0.65 } }); }
+    function showToast(msg, type = 'info') {
+      const c = document.getElementById('toastContainer');
+      const el = document.createElement('div');
+      const border = type === 'success' ? 'border-emerald-400/50' : type === 'warning' ? 'border-amber-400/50' : type === 'danger' ? 'border-rose-400/50' : 'border-[var(--border-strong)]';
+      el.className = `pointer-events-auto glass rounded-2xl px-4 py-2.5 text-xs sm:text-sm font-medium border ${border} flex items-center justify-between gap-2 animate-in`;
+      el.innerHTML = `<span>${esc(msg)}</span><button class="opacity-60 hover:opacity-100 text-xs">✕</button>`;
+      el.querySelector('button').addEventListener('click', () => el.remove());
+      c.appendChild(el);
+      setTimeout(() => { if (el.parentNode) el.remove(); }, 3400);
+    }
+    function openModal(html, onReady) {
+      const ov = document.getElementById('modalOverlay');
+      const box = document.getElementById('modalBox');
+      box.innerHTML = html;
+      ov.classList.remove('hidden'); ov.classList.add('flex');
+      if (onReady) onReady(box);
+      lucide.createIcons();
+    }
+    function closeModal() {
+      const ov = document.getElementById('modalOverlay');
+      ov.classList.add('hidden'); ov.classList.remove('flex');
+    }
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('Đã sao chép!', 'success')).catch(() => fallbackCopy(text));
+      } else fallbackCopy(text);
+    }
+    function fallbackCopy(t) {
+      const ta = document.createElement('textarea'); ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); showToast('Đã sao chép!', 'success'); } catch (e) {}
+      ta.remove();
+    }
+    function applyTheme() {
+      document.documentElement.setAttribute('data-theme', state.theme || 'obsidian');
+      if (state.customBg) document.documentElement.style.setProperty('--bg', state.customBg);
+      else document.documentElement.style.removeProperty('--bg');
+      if (state.customAccent) {
+        document.documentElement.style.setProperty('--accent', state.customAccent);
+        document.documentElement.style.setProperty('--accent-2', state.customAccent);
+      } else {
+        document.documentElement.style.removeProperty('--accent');
+        document.documentElement.style.removeProperty('--accent-2');
+      }
+    }
+    function setupReminderTimer() {
+      if (reminderTimer) clearInterval(reminderTimer);
+      if (!state.settings.reminderEnabled) return;
+      reminderTimer = setInterval(() => {
+        const due = getDueWords().length;
+        if (due > 0 && currentTab !== 'studio') showToast(`⏰ SRS: Còn ${due} từ C1–C2 đến hạn ôn tập!`, 'warning');
+      }, Math.max(1, state.settings.reminderMinutes || 15) * 60000);
+    }
+
+    // =========================================================================
+    // NAVIGATION (CLEAN FLOATING PILL BAR + MOBILE DRAWER — NO BOTTOM BAR!)
+    // =========================================================================
+    const NAV_ITEMS = [
+      { id: 'overview', label: 'Overview', vi: 'Tổng quan', icon: 'layout-grid' },
+      { id: 'studio', label: 'Studio', vi: 'Flashcard SRS', icon: 'layers', badge: () => getDueWords().length || null },
+      { id: 'lexicon', label: 'Lexicon', vi: 'Sổ tay & Từ điển', icon: 'book-marked' },
+      { id: 'grammar', label: 'Grammar', vi: 'Ngữ pháp C1–C2', icon: 'braces' },
+      { id: 'media', label: 'Media', vi: 'Báo & Podcast', icon: 'headphones' },
+      { id: 'arena', label: 'Arena', vi: 'Nối chữ Ranked', icon: 'swords' },
+      { id: 'shop', label: 'Lab', vi: 'Cửa hàng & Theme', icon: 'sparkles' },
+    ];
+
+    function renderNav() {
+      const desktop = document.getElementById('desktopNav');
+      desktop.innerHTML = NAV_ITEMS.map(item => {
+        const b = item.badge ? item.badge() : null;
+        return `
+          <button data-tab="${item.id}" class="pill-nav-btn ${currentTab === item.id ? 'active' : ''} px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5">
+            <i data-lucide="${item.icon}" class="w-3.5 h-3.5"></i>
+            <span>${item.label}</span>
+            ${b ? `<span class="text-[10px] px-1.5 rounded-full ${currentTab === item.id ? 'bg-black/25 text-white' : 'bg-rose-500 text-white'}">${b}</span>` : ''}
+          </button>`;
+      }).join('');
+
+      const drawerNav = document.getElementById('mobileDrawerNav');
+      drawerNav.innerHTML = NAV_ITEMS.map(item => {
+        const b = item.badge ? item.badge() : null;
+        return `
+          <button data-tab="${item.id}" class="pill-nav-btn ${currentTab === item.id ? 'active' : ''} px-3.5 py-2.5 rounded-xl text-sm font-semibold flex items-center justify-between gap-2 text-left">
+            <span class="flex items-center gap-2.5"><i data-lucide="${item.icon}" class="w-4 h-4"></i><span>${item.vi}</span></span>
+            ${b ? `<span class="text-[11px] px-2 py-0.5 rounded-full bg-rose-500 text-white font-bold">${b}</span>` : ''}
+          </button>`;
+      }).join('');
+
+      document.querySelectorAll('[data-tab]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          closeMobileDrawer();
+          switchTab(btn.dataset.tab);
+        });
+      });
+    }
+
+    function updateHUD() {
+      document.getElementById('statStreak').textContent = state.streak;
+      document.getElementById('statCoins').textContent = state.coins;
+      const av = AVATARS.find(a => a.id === state.avatar) || AVATARS[0];
+      const { current } = getRank(state.rp);
+      document.getElementById('drawerAvatar').textContent = av.icon;
+      document.getElementById('drawerUserName').textContent = state.userName;
+      document.getElementById('drawerRank').textContent = `${current.icon} ${current.name} · ${state.rp} RP`;
+      const sBtn = document.getElementById('soundToggleBtn');
+      if (sBtn) sBtn.innerHTML = `<i data-lucide="${state.settings.sound ? 'volume-2' : 'volume-x'}" class="w-4 h-4"></i>`;
+      lucide.createIcons();
+    }
+
+    function openMobileDrawer() { document.getElementById('mobileDrawer').classList.remove('hidden'); lucide.createIcons(); }
+    function closeMobileDrawer() { document.getElementById('mobileDrawer').classList.add('hidden'); }
+
+    function switchTab(tab, sub = null) {
+      if (currentTab === 'arena' && tab !== 'arena' && arenaState.active) stopArenaTimers();
+      if (currentTab === 'media' && tab !== 'media') stopPodcastSpeech();
+      currentTab = tab;
+      if (tab === 'lexicon' && sub) lexSubTab = sub;
+      if (tab === 'studio') buildFlashQueue();
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function render() {
+      applyTheme();
+      renderNav();
+      updateHUD();
+      const main = document.getElementById('mainContent');
+      if (dashboardChart) { dashboardChart.destroy(); dashboardChart = null; }
+      switch (currentTab) {
+        case 'overview': renderOverview(main); break;
+        case 'studio': renderStudio(main); break;
+        case 'lexicon': renderLexicon(main); break;
+        case 'grammar': renderGrammar(main); break;
+        case 'media': renderMedia(main); break;
+        case 'arena': renderArena(main); break;
+        case 'shop': renderShop(main); break;
+        default: renderOverview(main);
+      }
+      lucide.createIcons();
+    }
+
+    // =========================================================================
+    // 1. OVERVIEW (Futuristic Minimal Command Center)
+    // =========================================================================
+    function renderOverview(main) {
+      const due = getDueWords();
+      const mastered = getMasteredCount();
+      const goalPct = Math.min(100, Math.round((state.todayReviewed / Math.max(1, state.dailyGoal)) * 100));
+      const { current, next } = getRank(state.rp);
+      const rankPct = next ? Math.min(100, Math.round(((state.rp - current.minRP) / Math.max(1, next.minRP - current.minRP)) * 100)) : 100;
+      const quote = state.quotes[state.activeQuoteIndex % state.quotes.length];
+
+      main.innerHTML = `
+        <div class="space-y-6 animate-in">
+          <!-- Hero Bento -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+            <div class="card p-6 sm:p-8 lg:col-span-8 flex flex-col justify-between gap-6 relative overflow-hidden">
+              <div class="absolute -right-16 -top-16 w-64 h-64 rounded-full opacity-20 blur-3xl pointer-events-none" style="background: var(--accent);"></div>
+              <div class="space-y-3 relative z-10">
+                <div class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-widest px-3 py-1 rounded-full bg-accent-soft text-accent">
+                  <span>C1–C2 Mastery Studio</span>
+                  <span>·</span>
+                  <span>${esc(state.userName)}</span>
+                </div>
+                <h1 class="font-display text-2xl sm:text-4xl font-bold leading-tight tracking-tight max-w-2xl">
+                  “${esc(quote)}”
+                </h1>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-3 relative z-10 pt-2">
+                <div class="flex flex-wrap gap-2">
+                  <button id="ovStartSrs" class="btn-accent px-5 py-2.5 rounded-xl text-sm flex items-center gap-2">
+                    <i data-lucide="play" class="w-4 h-4"></i> Ôn SRS (${due.length})
+                  </button>
+                  <button id="ovOpenMedia" class="btn-ghost px-4 py-2.5 rounded-xl text-sm font-semibold">Đọc Báo & Podcast</button>
+                  <button id="ovNextQuote" class="btn-ghost px-3 py-2.5 rounded-xl text-xs font-semibold">Đổi quote</button>
+                </div>
+                <button id="ovEditQuote" class="text-xs font-semibold text-accent hover:underline">✏️ Tùy chỉnh quote</button>
+              </div>
+            </div>
+
+            <!-- Right Focus Card -->
+            <div class="card p-6 lg:col-span-4 flex flex-col justify-between gap-5">
+              <div>
+                <div class="flex items-center justify-between text-xs font-bold uppercase tracking-wider muted">
+                  <span>Mục tiêu hôm nay</span>
+                  <span class="text-accent">${goalPct}%</span>
+                </div>
+                <div class="font-display text-4xl font-bold mt-2">${state.todayReviewed} <span class="text-lg font-medium muted">/ ${state.dailyGoal} lượt</span></div>
+                <div class="w-full h-2.5 rounded-full bg-surface-2 mt-3 overflow-hidden border border-theme">
+                  <div class="h-full rounded-full transition-all" style="width:${goalPct}%; background: linear-gradient(90deg, var(--accent), var(--accent-2));"></div>
+                </div>
+              </div>
+              <div class="pt-4 border-t border-theme flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                  <span class="text-2xl">${current.icon}</span>
+                  <div>
+                    <div class="text-sm font-bold">${current.name}</div>
+                    <div class="text-[11px] muted">${state.rp} RP ${next ? `· ${next.minRP - state.rp} to rank up` : '· Max'}</div>
+                  </div>
+                </div>
+                <button id="ovArenaBtn" class="btn-ghost px-3 py-1.5 rounded-lg text-xs font-semibold">Arena →</button>
+              </div>
+              <div class="w-full h-1.5 rounded-full bg-surface-2 overflow-hidden">
+                <div class="h-full rounded-full" style="width:${rankPct}%; background: var(--accent);"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Compact Metrics Row -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+            <div class="card card-hover p-5 cursor-pointer" data-goto="lexicon">
+              <div class="text-xs muted font-semibold">Kho từ C1–C2</div>
+              <div class="font-display text-3xl font-bold mt-1.5">${state.words.length}</div>
+              <div class="text-[11px] text-accent mt-1">Vault sẵn sàng nhập CSV 5.000 từ</div>
+            </div>
+            <div class="card card-hover p-5 cursor-pointer" data-goto="studio">
+              <div class="text-xs muted font-semibold">Thành thạo SRS</div>
+              <div class="font-display text-3xl font-bold mt-1.5">${mastered}</div>
+              <div class="text-[11px] muted mt-1">${due.length} từ đang đến hạn ôn</div>
+            </div>
+            <div class="card card-hover p-5 cursor-pointer" data-goto="grammar">
+              <div class="text-xs muted font-semibold">Ngữ pháp Nâng cao</div>
+              <div class="font-display text-3xl font-bold mt-1.5">${GRAMMAR_ITEMS.length}</div>
+              <div class="text-[11px] muted mt-1">albeit · Much as · Inversion</div>
+            </div>
+            <div class="card card-hover p-5 cursor-pointer" data-goto="media">
+              <div class="text-xs muted font-semibold">Báo & Podcast Học thuật</div>
+              <div class="font-display text-3xl font-bold mt-1.5">${MEDIA_ARTICLES.length + PODCAST_EPISODES.length}</div>
+              <div class="text-[11px] muted mt-1">Idol · Peer & Academic Pressure</div>
+            </div>
+          </div>
+
+          <!-- Chart + Curated Entry Points -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+            <div class="card p-6 lg:col-span-7">
+              <div class="flex items-center justify-between mb-4">
+                <div>
+                  <h2 class="font-display font-bold text-lg">Nhịp độ học tập 7 ngày</h2>
+                  <p class="text-xs muted">Lượt Flashcard, Quiz & Arena tích lũy mỗi ngày</p>
+                </div>
+                <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-accent-soft text-accent">${state.xp} XP</span>
+              </div>
+              <div class="relative h-60"><canvas id="weeklyChart"></canvas></div>
+            </div>
+
+            <div class="card p-6 lg:col-span-5 flex flex-col justify-between gap-4">
+              <div>
+                <div class="text-[11px] font-bold uppercase tracking-widest text-accent mb-2">Bài đọc nổi bật hôm nay</div>
+                <h3 class="font-display text-xl font-bold leading-snug">${esc(MEDIA_ARTICLES[0].title)}</h3>
+                <p class="text-xs muted mt-2 leading-relaxed">${esc(MEDIA_ARTICLES[0].subtitle)}</p>
+                <div class="flex flex-wrap gap-1.5 mt-3">
+                  ${['albeit','cognizant','quintessential','bolster'].map(w => `<span class="text-[11px] px-2 py-0.5 rounded-md bg-surface-2 border border-theme font-medium">${w}</span>`).join('')}
+                </div>
+              </div>
+              <button id="ovReadFeatured" class="btn-accent w-full py-2.5 rounded-xl text-sm">Đọc & Chạm tra từ ngay →</button>
+            </div>
+          </div>
+        </div>`;
+
+      const ctx = document.getElementById('weeklyChart');
+      const labels = state.history.slice(-7).map(h => h.date.slice(5).split('-').reverse().join('/'));
+      const data = state.history.slice(-7).map(h => h.reviewed);
+      const accent = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#7c8cff';
+      const muted = getComputedStyle(document.documentElement).getPropertyValue('--muted').trim() || '#93a1be';
+      dashboardChart = new Chart(ctx, {
+        type: 'bar',
+        data: { labels, datasets: [{ label: 'Lượt học', data, backgroundColor: accent, borderRadius: 10, maxBarThickness: 36 }] },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            y: { beginAtZero: true, ticks: { precision: 0, color: muted }, grid: { color: 'rgba(148,163,184,0.12)' } },
+            x: { ticks: { color: muted }, grid: { display: false } },
+          },
+        },
+      });
+
+      document.getElementById('ovStartSrs').addEventListener('click', () => switchTab('studio'));
+      document.getElementById('ovOpenMedia').addEventListener('click', () => switchTab('media'));
+      document.getElementById('ovArenaBtn').addEventListener('click', () => switchTab('arena'));
+      document.getElementById('ovReadFeatured').addEventListener('click', () => { mediaState.sub = 'articles'; mediaState.selectedArticle = 'art1'; switchTab('media'); });
+      document.getElementById('ovNextQuote').addEventListener('click', () => { state.activeQuoteIndex = (state.activeQuoteIndex + 1) % state.quotes.length; saveState(); render(); });
+      document.getElementById('ovEditQuote').addEventListener('click', openQuoteModal);
+      main.querySelectorAll('[data-goto]').forEach(el => el.addEventListener('click', () => switchTab(el.dataset.goto)));
+    }
+
+    function openQuoteModal() {
+      openModal(`
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="font-display font-bold text-lg">Tùy chỉnh Motivational Quote</h3>
+          <button id="mClose" class="p-1.5 rounded-lg btn-ghost">✕</button>
+        </div>
+        <div class="space-y-3">
+          <textarea id="newQuoteInput" rows="2" class="input-theme w-full p-3 text-sm" placeholder="Nhập câu quote truyền động lực của bạn..."></textarea>
+          <button id="addQuoteBtn" class="btn-accent px-4 py-2.5 rounded-xl text-sm w-full">Thêm & Hiển thị</button>
+          <div class="pt-3 border-t border-theme space-y-2">
+            ${state.quotes.map((q, i) => `
+              <div class="flex items-start justify-between gap-2 p-2.5 rounded-xl card-soft text-xs">
+                <button data-pickq="${i}" class="text-left flex-1 ${i === state.activeQuoteIndex ? 'font-bold text-accent' : ''}">${esc(q)}</button>
+                ${state.quotes.length > 1 ? `<button data-delq="${i}" class="text-rose-400 hover:underline shrink-0">Xóa</button>` : ''}
+              </div>`).join('')}
+          </div>
+        </div>
+      `, box => {
+        box.querySelector('#mClose').addEventListener('click', closeModal);
+        box.querySelector('#addQuoteBtn').addEventListener('click', () => {
+          const v = box.querySelector('#newQuoteInput').value.trim();
+          if (!v) return;
+          state.quotes.unshift(v); state.activeQuoteIndex = 0; saveState(); closeModal(); render();
+        });
+        box.querySelectorAll('[data-pickq]').forEach(b => b.addEventListener('click', () => { state.activeQuoteIndex = Number(b.dataset.pickq); saveState(); closeModal(); render(); }));
+        box.querySelectorAll('[data-delq]').forEach(b => b.addEventListener('click', () => { state.quotes.splice(Number(b.dataset.delq), 1); state.activeQuoteIndex = 0; saveState(); closeModal(); openQuoteModal(); }));
+      });
+    }
+
+    // =========================================================================
+    // 2. STUDIO (FLASHCARD SM-2 & QUIZ)
+    // =========================================================================
+    function buildFlashQueue() {
+      let list = [...state.words];
+      if (flashState.filter === 'due') list = getDueWords();
+      else if (flashState.filter === 'c2') list = list.filter(w => w.level === 'C2');
+      else if (flashState.filter.startsWith('root:')) list = list.filter(w => w.root === flashState.filter.split(':')[1]);
+      flashState.queue = list; flashState.index = 0; flashState.flipped = false; flashState.showHint = false; flashState.quizQ = null; flashState.quizAns = null;
+    }
+
+    function computeSM2(srs, q) {
+      let { interval = 0, ease = 2.5, reps = 0 } = srs || {};
+      if (q === 0) { reps = 0; interval = 0.01; ease = Math.max(1.3, ease - 0.2); }
+      else if (q === 1) { reps = Math.max(1, reps); interval = interval <= 0 ? 0.5 : Math.max(1, Math.round(interval * 1.2)); ease = Math.max(1.3, ease - 0.12); }
+      else if (q === 2) { reps += 1; interval = reps === 1 ? 1 : reps === 2 ? 3 : Math.round(interval * ease); }
+      else { reps += 1; interval = reps === 1 ? 4 : reps === 2 ? 7 : Math.round(interval * ease * 1.3); ease += 0.15; }
+      return { interval, ease: Number(ease.toFixed(2)), reps, nextReview: Date.now() + interval * DAY };
+    }
+
+    function rateFlashcard(q) {
+      const w = flashState.queue[flashState.index];
+      if (!w) return;
+      const target = state.words.find(i => i.id === w.id);
+      if (target) target.srs = computeSM2(target.srs, q);
+      recordDailyActivity(1); state.xp += q === 0 ? 2 : 10;
+      if (q >= 2) { playSfx('correct'); addCoins(q === 3 ? 8 : 5, null); } else playSfx('flip');
+      if (q === 0) flashState.queue.push(w);
+      flashState.index += 1; flashState.flipped = false; flashState.showHint = false;
+      saveState();
+      if (flashState.index >= flashState.queue.length) { fireConfetti(); playSfx('win'); addCoins(25, 'Hoàn thành phiên SRS!'); }
+      render();
+    }
+
+    function makeQuizQ() {
+      const pool = flashState.queue.length >= 2 ? flashState.queue : state.words;
+      if (pool.length < 2) return null;
+      const target = pool[flashState.index % pool.length];
+      const opts = [target, ...state.words.filter(w => w.id !== target.id).sort(() => Math.random() - 0.5).slice(0, 3)].sort(() => Math.random() - 0.5);
+      return { target, opts };
+    }
+
+    function renderStudio(main) {
+      const cur = flashState.queue[flashState.index];
+      main.innerHTML = `
+        <div class="max-w-3xl mx-auto space-y-5 animate-in">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h1 class="font-display text-2xl sm:text-3xl font-bold">SRS Flashcard Studio</h1>
+              <p class="text-xs sm:text-sm muted">Lặp lại ngắt quãng SM-2 · Phím tắt <kbd class="px-1.5 py-0.5 rounded bg-surface-2">Space</kbd> lật, <kbd class="px-1.5 py-0.5 rounded bg-surface-2">1-4</kbd> đánh giá, <kbd class="px-1.5 py-0.5 rounded bg-surface-2">S</kbd> nghe</p>
+            </div>
+            <div class="flex gap-1 p-1 rounded-xl card-soft shrink-0">
+              <button id="stModeCard" class="px-3.5 py-1.5 rounded-lg text-xs font-bold ${flashState.mode === 'flashcard' ? 'btn-accent' : 'muted'}">Lật thẻ</button>
+              <button id="stModeQuiz" class="px-3.5 py-1.5 rounded-lg text-xs font-bold ${flashState.mode === 'quiz' ? 'btn-accent' : 'muted'}">Quiz nhanh</button>
+            </div>
+          </div>
+
+          <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+            ${[
+              { id: 'due', label: `Đến hạn (${getDueWords().length})` },
+              { id: 'all', label: `Tất cả (${state.words.length})` },
+              { id: 'c2', label: 'Chỉ từ C2 hiếm' },
+              ...Object.keys(ROOT_INFO).map(r => ({ id: `root:${r}`, label: `Root: ${r}` })),
+            ].map(f => `<button data-ff="${f.id}" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold ${flashState.filter === f.id ? 'btn-accent' : 'btn-ghost'}">${f.label}</button>`).join('')}
+          </div>
+
+          ${!flashState.queue.length || flashState.index >= flashState.queue.length ? `
+            <div class="card p-10 text-center space-y-4">
+              <div class="text-5xl">✨</div>
+              <h2 class="font-display text-xl font-bold">${flashState.queue.length === 0 ? 'Không có thẻ nào trong bộ lọc này' : 'Hoàn thành xuất sắc phiên ôn tập!'}</h2>
+              <button id="fcAllBtn" class="btn-accent px-5 py-2.5 rounded-xl text-sm">Ôn toàn bộ ${state.words.length} từ</button>
+            </div>
+          ` : flashState.mode === 'flashcard' ? `
+            <div class="flex items-center justify-between text-xs muted font-semibold">
+              <span>Thẻ ${flashState.index + 1} / ${flashState.queue.length}</span>
+              <span>${esc(cur.level || 'C1')} · ${esc(cur.register || 'Academic')}</span>
+            </div>
+            <div class="flip-scene">
+              <div id="flashCardEl" class="flip-card ${flashState.flipped ? 'flipped' : ''}">
+                <div class="flip-face">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-accent-soft text-accent">${esc(cur.pos || 'word')}</span>
+                    <button id="fcSpeak" class="p-2 rounded-xl btn-ghost"><i data-lucide="volume-2" class="w-4 h-4"></i></button>
+                  </div>
+                  <div class="text-center my-auto py-8">
+                    <div class="font-display text-4xl sm:text-5xl font-bold tracking-tight">${esc(cur.word)}</div>
+                    <div class="text-base muted mt-2">${esc(cur.ipa || '')}</div>
+                    ${flashState.showHint && cur.example ? `<div class="mt-4 text-sm italic muted max-w-md mx-auto">“${esc(cur.example.replace(new RegExp(cur.word, 'gi'), '_____'))}”</div>` : ''}
+                  </div>
+                  <div class="flex items-center justify-between text-xs muted">
+                    <button id="fcHint" class="btn-ghost px-3 py-1.5 rounded-lg font-semibold">💡 Gợi ý ngữ cảnh</button>
+                    <span>Chạm để lật mặt sau →</span>
+                  </div>
+                </div>
+                <div class="flip-face flip-back">
+                  <div class="space-y-3">
+                    <div class="flex items-start justify-between border-b border-theme pb-2.5">
+                      <div>
+                        <div class="font-display text-2xl font-bold text-accent">${esc(cur.word)}</div>
+                        <div class="text-xs muted">${esc(cur.ipa || '')} · ${esc(cur.pos || '')}</div>
+                      </div>
+                      <button id="fcSpeakBack" class="p-2 rounded-xl btn-ghost"><i data-lucide="volume-2" class="w-4 h-4"></i></button>
+                    </div>
+                    <div class="text-lg font-bold">${esc(cur.vi)}</div>
+                    ${cur.def ? `<div class="text-xs muted">${esc(cur.def)}</div>` : ''}
+                    ${cur.example ? `<div class="p-3 rounded-xl card-soft text-xs italic">“${esc(cur.example)}”</div>` : ''}
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                      ${cur.collocation ? `<div class="p-2.5 rounded-xl bg-surface-2"><strong>Collocation:</strong> ${esc(cur.collocation)}</div>` : ''}
+                      ${cur.pattern ? `<div class="p-2.5 rounded-xl bg-surface-2"><strong>Pattern:</strong> ${esc(cur.pattern)}</div>` : ''}
+                      ${cur.idiom ? `<div class="p-2.5 rounded-xl bg-surface-2 sm:col-span-2"><strong>Idiom:</strong> ${esc(cur.idiom)}</div>` : ''}
+                      ${cur.family?.length ? `<div class="p-2.5 rounded-xl bg-surface-2 sm:col-span-2"><strong>Word Family:</strong> ${cur.family.map(f => esc(f)).join(', ')}</div>` : ''}
+                    </div>
+                  </div>
+                  <div class="text-[11px] muted text-center pt-2">Chọn mức độ ghi nhớ ↓</div>
+                </div>
+              </div>
+            </div>
+            <div class="grid grid-cols-4 gap-2.5">
+              ${[
+                { q: 0, label: 'Quên', t: '10 phút', cls: 'text-rose-400 hover:border-rose-400/60' },
+                { q: 1, label: 'Khó', t: formatInterval(computeSM2(cur.srs, 1).interval), cls: 'text-amber-400 hover:border-amber-400/60' },
+                { q: 2, label: 'Tốt', t: formatInterval(computeSM2(cur.srs, 2).interval), cls: 'text-emerald-400 hover:border-emerald-400/60' },
+                { q: 3, label: 'Dễ', t: formatInterval(computeSM2(cur.srs, 3).interval), cls: 'text-sky-400 hover:border-sky-400/60' },
+              ].map(b => `<button data-rate="${b.q}" class="card py-3 px-2 text-center ${b.cls}"><div class="font-bold text-sm">${b.label}</div><div class="text-[11px] muted mt-0.5">${b.t}</div></button>`).join('')}
+            </div>
+          ` : renderQuizView()}
+        </div>`;
+
+      document.getElementById('stModeCard')?.addEventListener('click', () => { flashState.mode = 'flashcard'; render(); });
+      document.getElementById('stModeQuiz')?.addEventListener('click', () => { flashState.mode = 'quiz'; flashState.quizQ = makeQuizQ(); flashState.quizAns = null; render(); });
+      main.querySelectorAll('[data-ff]').forEach(b => b.addEventListener('click', () => { flashState.filter = b.dataset.ff; buildFlashQueue(); render(); }));
+      document.getElementById('fcAllBtn')?.addEventListener('click', () => { flashState.filter = 'all'; buildFlashQueue(); render(); });
+      const cardEl = document.getElementById('flashCardEl');
+      if (cardEl) cardEl.addEventListener('click', e => { if (e.target.closest('button')) return; flashState.flipped = !flashState.flipped; cardEl.classList.toggle('flipped', flashState.flipped); playSfx('flip'); });
+      document.getElementById('fcSpeak')?.addEventListener('click', e => { e.stopPropagation(); speakText(cur.word); });
+      document.getElementById('fcSpeakBack')?.addEventListener('click', e => { e.stopPropagation(); speakText(cur.word); });
+      document.getElementById('fcHint')?.addEventListener('click', e => { e.stopPropagation(); flashState.showHint = !flashState.showHint; render(); });
+      main.querySelectorAll('[data-rate]').forEach(b => b.addEventListener('click', () => rateFlashcard(Number(b.dataset.rate))));
+      main.querySelectorAll('[data-qopt]').forEach(b => b.addEventListener('click', () => {
+        if (flashState.quizAns !== null) return;
+        flashState.quizAns = b.dataset.qopt; flashState.total += 1; recordDailyActivity(1);
+        if (flashState.quizAns === flashState.quizQ.target.id) { flashState.score += 1; playSfx('correct'); addCoins(6, null); state.xp += 10; } else playSfx('wrong');
+        saveState(); render();
+      }));
+      document.getElementById('qNext')?.addEventListener('click', () => { flashState.index += 1; flashState.quizQ = makeQuizQ(); flashState.quizAns = null; render(); });
+    }
+
+    function renderQuizView() {
+      if (!flashState.quizQ) flashState.quizQ = makeQuizQ();
+      const q = flashState.quizQ;
+      if (!q) return `<div class="card p-6 text-center muted">Cần ít nhất 2 từ để mở Quiz.</div>`;
+      return `
+        <div class="card p-6 sm:p-8 space-y-5">
+          <div class="flex justify-between text-xs muted font-semibold"><span>Điểm: <strong class="text-accent">${flashState.score}/${flashState.total}</strong></span><span>Câu ${flashState.index + 1}/${flashState.queue.length}</span></div>
+          <div class="text-center py-4">
+            <div class="font-display text-3xl sm:text-4xl font-bold">${esc(q.target.word)}</div>
+            <div class="text-xs muted mt-1">${esc(q.target.ipa || '')} · ${esc(q.target.pos || '')}</div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            ${q.opts.map(o => {
+              let cls = 'btn-ghost';
+              if (flashState.quizAns !== null) {
+                if (o.id === q.target.id) cls = 'border-emerald-400 bg-emerald-500/20 text-emerald-300 font-bold';
+                else if (o.id === flashState.quizAns) cls = 'border-rose-400 bg-rose-500/20 text-rose-300';
+                else cls = 'btn-ghost opacity-40';
+              }
+              return `<button data-qopt="${o.id}" class="p-3.5 rounded-xl border text-left text-sm transition ${cls}">${esc(o.vi)}</button>`;
+            }).join('')}
+          </div>
+          ${flashState.quizAns !== null ? `<div class="flex items-center justify-between gap-2 pt-2 border-t border-theme"><span class="text-xs italic muted">“${esc(q.target.example || '')}”</span><button id="qNext" class="btn-accent px-4 py-2 rounded-xl text-xs shrink-0">Tiếp →</button></div>` : ''}
+        </div>`;
+    }
+
+    // =========================================================================
+    // 3. LEXICON HUB (Notebook · Roots · Collocations/Idioms · Dictionary/Trans)
+    // =========================================================================
+    function renderLexicon(main) {
+      main.innerHTML = `
+        <div class="space-y-5 animate-in">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h1 class="font-display text-2xl sm:text-3xl font-bold">Lexicon Vault C1–C2</h1>
+              <p class="text-xs sm:text-sm muted">Sổ tay cá nhân · Gốc & Họ từ · Collocation/Idiom · Từ điển & Dịch (hỗ trợ nhập JSON/CSV mở rộng tới 5.000+ từ).</p>
+            </div>
+            <div class="flex gap-1 p-1 rounded-xl card-soft overflow-x-auto no-scrollbar shrink-0">
+              ${[
+                { id: 'notebook', label: 'Sổ tay' },
+                { id: 'roots', label: 'Gốc từ' },
+                { id: 'library', label: 'Cụm & Idiom' },
+                { id: 'dictionary', label: 'Từ điển & Dịch' },
+              ].map(t => `<button data-lsub="${t.id}" class="px-3 py-1.5 rounded-lg text-xs font-bold shrink-0 ${lexSubTab === t.id ? 'btn-accent' : 'muted'}">${t.label}</button>`).join('')}
+            </div>
+          </div>
+          <div id="lexSubContent"></div>
+        </div>`;
+
+      main.querySelectorAll('[data-lsub]').forEach(b => b.addEventListener('click', () => { lexSubTab = b.dataset.lsub; renderLexicon(main); lucide.createIcons(); }));
+      const box = document.getElementById('lexSubContent');
+      if (lexSubTab === 'notebook') renderNotebookSub(box);
+      else if (lexSubTab === 'roots') renderRootsSub(box);
+      else if (lexSubTab === 'library') renderLibrarySub(box);
+      else renderDictSub(box);
+    }
+
+    function renderNotebookSub(box) {
+      let list = [...state.words];
+      const q = nbState.search.trim().toLowerCase();
+      if (q) list = list.filter(w => w.word.toLowerCase().includes(q) || (w.vi || '').toLowerCase().includes(q) || (w.collocation || '').toLowerCase().includes(q));
+      if (nbState.level !== 'all') list = list.filter(w => w.level === nbState.level);
+      if (nbState.root !== 'all') list = list.filter(w => w.root === nbState.root);
+      if (nbState.sort === 'alpha') list.sort((a, b) => a.word.localeCompare(b.word));
+      else list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+      box.innerHTML = `
+        <div class="space-y-4">
+          <div class="card p-3.5 flex flex-col lg:flex-row gap-2.5">
+            <input id="nbSearch" value="${esc(nbState.search)}" placeholder="Tìm từ hiếm, nghĩa, collocation..." class="input-theme px-3.5 py-2 text-sm flex-1" />
+            <div class="flex flex-wrap gap-2">
+              <select id="nbLvl" class="input-theme px-3 py-2 text-xs font-semibold">
+                <option value="all">Cấp độ: Tất cả</option>
+                <option value="C1" ${nbState.level === 'C1' ? 'selected' : ''}>C1</option>
+                <option value="C2" ${nbState.level === 'C2' ? 'selected' : ''}>C2</option>
+              </select>
+              <select id="nbRoot" class="input-theme px-3 py-2 text-xs font-semibold">
+                <option value="all">Gốc từ: Tất cả</option>
+                ${Object.keys(ROOT_INFO).map(r => `<option value="${r}" ${nbState.root === r ? 'selected' : ''}>${r}</option>`).join('')}
+              </select>
+              <button id="nbExport" class="btn-ghost px-3 py-2 rounded-xl text-xs font-semibold">Xuất JSON</button>
+              <button id="nbImport" class="btn-ghost px-3 py-2 rounded-xl text-xs font-semibold">Nhập JSON/CSV</button>
+              <input id="nbFile" type="file" accept=".json,.csv" class="hidden" />
+              <button id="nbAdd" class="btn-accent px-4 py-2 rounded-xl text-xs">+ Thêm từ</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
+            ${list.map(w => `
+              <div class="card card-hover p-4 flex flex-col justify-between gap-3">
+                <div class="space-y-1.5">
+                  <div class="flex items-start justify-between gap-2">
+                    <div>
+                      <div class="flex items-center gap-2 flex-wrap">
+                        <span class="font-display text-lg font-bold">${esc(w.word)}</span>
+                        <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-accent-soft text-accent">${esc(w.level || 'C1')}</span>
+                      </div>
+                      <div class="text-[11px] muted">${esc(w.ipa || '')} · ${esc(w.pos || '')} · ${esc(w.register || '')}</div>
+                    </div>
+                    <button data-speak="${esc(w.word)}" class="p-1.5 rounded-lg btn-ghost"><i data-lucide="volume-2" class="w-3.5 h-3.5"></i></button>
+                  </div>
+                  <div class="text-sm font-semibold pt-1">${esc(w.vi)}</div>
+                  ${w.example ? `<div class="text-xs muted italic">“${esc(w.example)}”</div>` : ''}
+                  ${w.collocation ? `<div class="text-[11px] pt-1"><span class="text-accent font-semibold">Colloc:</span> ${esc(w.collocation)}</div>` : ''}
+                  ${w.pattern ? `<div class="text-[11px]"><span class="text-amber-400 font-semibold">Pattern:</span> ${esc(w.pattern)}</div>` : ''}
+                </div>
+                <div class="flex items-center justify-between pt-2 border-t border-theme text-[11px] muted">
+                  <span>${w.root && w.root !== 'other' ? `root: ${w.root}` : 'C1–C2 Vault'}</span>
+                  <div class="flex gap-2.5">
+                    <button data-edit="${w.id}" class="text-accent font-semibold hover:underline">Sửa</button>
+                    <button data-del="${w.id}" class="text-rose-400 font-semibold hover:underline">Xóa</button>
+                  </div>
+                </div>
+              </div>`).join('')}
+          </div>
+        </div>`;
+
+      document.getElementById('nbSearch').addEventListener('input', e => { nbState.search = e.target.value; renderNotebookSub(box); lucide.createIcons(); document.getElementById('nbSearch').focus(); });
+      document.getElementById('nbLvl').addEventListener('change', e => { nbState.level = e.target.value; renderNotebookSub(box); lucide.createIcons(); });
+      document.getElementById('nbRoot').addEventListener('change', e => { nbState.root = e.target.value; renderNotebookSub(box); lucide.createIcons(); });
+      document.getElementById('nbAdd').addEventListener('click', () => openWordModal());
+      document.getElementById('nbExport').addEventListener('click', () => {
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([JSON.stringify(state.words, null, 2)], { type: 'application/json' }));
+        a.download = 'lexiforge_c1c2_vault.json'; a.click();
+        showToast('Đã xuất Vault JSON!', 'success');
+      });
+      document.getElementById('nbImport').addEventListener('click', () => document.getElementById('nbFile').click());
+      document.getElementById('nbFile').addEventListener('change', e => {
+        const f = e.target.files?.[0]; if (!f) return;
+        const rd = new FileReader();
+        rd.onload = () => {
+          let added = 0;
+          try {
+            if (f.name.endsWith('.json')) {
+              const arr = JSON.parse(rd.result);
+              if (!Array.isArray(arr)) throw new Error();
+              arr.forEach(x => { if (x.word && !state.words.some(w => w.word.toLowerCase() === x.word.toLowerCase())) { state.words.unshift({ ...x, id: 'w_' + Date.now() + Math.random(), createdAt: Date.now() }); added++; } });
+            } else {
+              // CSV format: word,vi,ipa,pos,level,example
+              rd.result.split(/\r?\n/).slice(1).forEach(line => {
+                const cols = line.split(',').map(c => c.trim().replace(/^"|"$/g, ''));
+                if (cols[0] && cols[1] && !state.words.some(w => w.word.toLowerCase() === cols[0].toLowerCase())) {
+                  state.words.unshift({ id: 'w_' + Date.now() + Math.random(), word: cols[0], vi: cols[1], ipa: cols[2] || '', pos: cols[3] || 'word', level: cols[4] || 'C1', example: cols[5] || '', root: 'other', family: [], srs: { interval: 0, ease: 2.5, reps: 0, nextReview: Date.now() - 1000 }, createdAt: Date.now() });
+                  added++;
+                }
+              });
+            }
+            saveState(); renderLexicon(document.getElementById('mainContent')); lucide.createIcons();
+            showToast(`Đã nhập ${added} từ mới vào Vault!`, 'success');
+          } catch (err) { showToast('File JSON/CSV không hợp lệ.', 'danger'); }
+        };
+        rd.readAsText(f);
+      });
+      box.querySelectorAll('[data-speak]').forEach(b => b.addEventListener('click', () => speakText(b.dataset.speak)));
+      box.querySelectorAll('[data-edit]').forEach(b => b.addEventListener('click', () => { const w = state.words.find(i => i.id === b.dataset.edit); if (w) openWordModal(w); }));
+      box.querySelectorAll('[data-del]').forEach(b => b.addEventListener('click', () => { state.words = state.words.filter(i => i.id !== b.dataset.del); saveState(); renderNotebookSub(box); lucide.createIcons(); }));
+    }
+
+    function openWordModal(existing = null, prefill = null) {
+      const d = existing || prefill || {};
+      openModal(`
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="font-display font-bold text-lg">${existing ? 'Chỉnh sửa từ' : 'Lưu từ mới vào Vault'}</h3>
+          <button id="mClose" class="p-1.5 rounded-lg btn-ghost">✕</button>
+        </div>
+        <form id="wForm" class="space-y-3 text-sm">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <input name="word" required value="${esc(d.word || '')}" placeholder="Từ tiếng Anh *" class="input-theme p-2.5 sm:col-span-2" />
+            <select name="level" class="input-theme p-2.5">
+              <option value="C1" ${d.level === 'C1' ? 'selected' : ''}>C1</option>
+              <option value="C2" ${d.level === 'C2' ? 'selected' : ''}>C2</option>
+              <option value="B2" ${d.level === 'B2' ? 'selected' : ''}>B2</option>
+            </select>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <input name="ipa" value="${esc(d.ipa || '')}" placeholder="IPA /.../" class="input-theme p-2.5" />
+            <select name="root" class="input-theme p-2.5">
+              <option value="other">Root: Khác</option>
+              ${Object.keys(ROOT_INFO).map(r => `<option value="${r}" ${d.root === r ? 'selected' : ''}>Root: ${r}</option>`).join('')}
+            </select>
+          </div>
+          <input name="vi" required value="${esc(d.vi || '')}" placeholder="Nghĩa tiếng Việt *" class="input-theme w-full p-2.5" />
+          <input name="example" value="${esc(d.example || '')}" placeholder="Câu ví dụ học thuật / tự nhiên" class="input-theme w-full p-2.5" />
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <input name="collocation" value="${esc(d.collocation || '')}" placeholder="Collocation" class="input-theme p-2.5" />
+            <input name="pattern" value="${esc(d.pattern || '')}" placeholder="Word pattern" class="input-theme p-2.5" />
+          </div>
+          <input name="family" value="${esc((d.family || []).join(', '))}" placeholder="Word family (cách nhau bằng dấu phẩy)" class="input-theme w-full p-2.5" />
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" id="mCancel" class="btn-ghost px-4 py-2 rounded-xl text-xs font-semibold">Hủy</button>
+            <button type="submit" class="btn-accent px-5 py-2 rounded-xl text-xs">Lưu</button>
+          </div>
+        </form>
+      `, b => {
+        b.querySelector('#mClose').addEventListener('click', closeModal);
+        b.querySelector('#mCancel').addEventListener('click', closeModal);
+        b.querySelector('#wForm').addEventListener('submit', e => {
+          e.preventDefault();
+          const fd = new FormData(e.target);
+          const payload = {
+            word: fd.get('word').trim(), level: fd.get('level'), ipa: fd.get('ipa').trim(),
+            root: fd.get('root'), vi: fd.get('vi').trim(), example: fd.get('example').trim(),
+            collocation: fd.get('collocation').trim(), pattern: fd.get('pattern').trim(),
+            family: fd.get('family').split(',').map(x => x.trim()).filter(Boolean),
+          };
+          if (existing) Object.assign(existing, payload);
+          else {
+            state.words.unshift({ ...payload, id: 'w_' + Date.now(), pos: d.pos || 'word', register: d.register || 'Academic & Casual', srs: { interval: 0, ease: 2.5, reps: 0, nextReview: Date.now() - 1000 }, createdAt: Date.now() });
+            addCoins(5, 'Đã lưu từ mới!');
+          }
+          saveState(); closeModal(); render();
+        });
+      });
+    }
+
+    function renderRootsSub(box) {
+      const sel = rootState.selected || 'spect';
+      const info = ROOT_INFO[sel];
+      const words = state.words.filter(w => w.root === sel);
+      box.innerHTML = `
+        <div class="space-y-4">
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+            ${Object.keys(ROOT_INFO).map(r => `
+              <button data-root="${r}" class="card p-3.5 text-left ${r === sel ? 'ring-2' : ''}" style="${r === sel ? `border-color:${ROOT_INFO[r].color}` : ''}">
+                <div class="font-display text-lg font-bold" style="color:${ROOT_INFO[r].color}">-${r}-</div>
+                <div class="text-[11px] muted truncate">${ROOT_INFO[r].meaning.split('(')[0]}</div>
+              </button>`).join('')}
+          </div>
+          <div class="card p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-theme">
+              <div><div class="text-xs font-bold uppercase text-accent">${info.origin}</div><h2 class="font-display text-2xl font-bold">Gốc “${sel}” — ${info.meaning}</h2></div>
+              <button id="rPractice" class="btn-accent px-4 py-2 rounded-xl text-xs">Ôn Flashcard gốc này</button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+              ${words.length ? words.map(w => `
+                <div class="card-soft p-4 space-y-1.5">
+                  <div class="font-display text-lg font-bold">${esc(w.word)} <span class="text-xs muted font-normal">${esc(w.ipa || '')}</span></div>
+                  <div class="text-sm font-semibold">${esc(w.vi)}</div>
+                  <div class="flex flex-wrap gap-1.5 pt-1">${(w.family || []).map(f => `<span class="text-[11px] px-2 py-0.5 rounded-md bg-surface-2 border border-theme">${esc(f)}</span>`).join('')}</div>
+                </div>`).join('') : '<div class="muted text-sm">Chưa có từ thuộc gốc này.</div>'}
+            </div>
+          </div>
+        </div>`;
+      box.querySelectorAll('[data-root]').forEach(b => b.addEventListener('click', () => { rootState.selected = b.dataset.root; renderRootsSub(box); }));
+      document.getElementById('rPractice').addEventListener('click', () => { flashState.filter = `root:${sel}`; switchTab('studio'); });
+    }
+
+    function renderLibrarySub(box) {
+      let items = [...LIBRARY_ITEMS];
+      if (libState.type !== 'all') items = items.filter(i => i.type === libState.type);
+      const q = libState.search.trim().toLowerCase();
+      if (q) items = items.filter(i => i.term.toLowerCase().includes(q) || i.vi.toLowerCase().includes(q));
+      box.innerHTML = `
+        <div class="space-y-4">
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <div class="flex gap-1 card-soft p-1 rounded-xl shrink-0">
+              ${['all','collocation','pattern','idiom'].map(t => `<button data-lt="${t}" class="px-3 py-1.5 rounded-lg text-xs font-bold capitalize ${libState.type === t ? 'btn-accent' : 'muted'}">${t}</button>`).join('')}
+            </div>
+            <input id="lSearch" value="${esc(libState.search)}" placeholder="Tìm collocation, pattern, idiom..." class="input-theme px-3.5 py-2 text-sm flex-1" />
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
+            ${items.map(i => {
+              const saved = state.words.some(w => w.word.toLowerCase() === i.term.toLowerCase());
+              return `
+                <div class="card p-4 flex flex-col justify-between gap-3">
+                  <div class="space-y-1.5">
+                    <div class="flex justify-between"><span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-accent-soft text-accent">${i.type} · ${i.level}</span><button data-speak="${esc(i.term)}" class="p-1 rounded btn-ghost"><i data-lucide="volume-2" class="w-3.5 h-3.5"></i></button></div>
+                    <div class="font-display text-base font-bold">${esc(i.term)}</div>
+                    <div class="text-sm font-semibold text-accent">${esc(i.vi)}</div>
+                    <div class="text-xs muted">${esc(i.desc)}</div>
+                    <div class="text-xs italic p-2 rounded-lg card-soft">“${esc(i.example)}”</div>
+                  </div>
+                  <button data-savelib="${i.id}" class="py-2 rounded-xl text-xs font-bold ${saved ? 'btn-ghost opacity-50' : 'btn-accent'}" ${saved ? 'disabled' : ''}>${saved ? '✓ Đã lưu' : '+ Lưu vào Sổ tay'}</button>
+                </div>`;
+            }).join('')}
+          </div>
+        </div>`;
+      box.querySelectorAll('[data-lt]').forEach(b => b.addEventListener('click', () => { libState.type = b.dataset.lt; renderLibrarySub(box); lucide.createIcons(); }));
+      document.getElementById('lSearch').addEventListener('input', e => { libState.search = e.target.value; renderLibrarySub(box); lucide.createIcons(); document.getElementById('lSearch').focus(); });
+      box.querySelectorAll('[data-speak]').forEach(b => b.addEventListener('click', () => speakText(b.dataset.speak)));
+      box.querySelectorAll('[data-savelib]').forEach(b => b.addEventListener('click', () => {
+        const it = LIBRARY_ITEMS.find(x => x.id === b.dataset.savelib);
+        if (!it) return;
+        state.words.unshift({ id: 'w_' + Date.now(), word: it.term, level: it.level, pos: it.type, root: 'other', vi: it.vi, def: it.desc, example: it.example, family: [], srs: { interval: 0, ease: 2.5, reps: 0, nextReview: Date.now() - 1000 }, createdAt: Date.now() });
+        addCoins(5, 'Lưu cụm từ C1–C2!'); saveState(); renderLibrarySub(box); lucide.createIcons();
+      }));
+    }
+
+    async function lookupDict(word) {
+      const clean = word.trim().toLowerCase(); if (!clean) return;
+      dictState.query = clean; dictState.loading = true; dictState.error = ''; render();
+      const nb = state.words.find(w => w.word.toLowerCase() === clean);
+      const off = OFFLINE_DICT[clean];
+      try {
+        const res = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(clean)}`);
+        if (!res.ok) throw new Error();
+        const d = (await res.json())[0];
+        const m = d.meanings?.[0] || {};
+        const df = m.definitions?.[0] || {};
+        dictState.result = { word: d.word, ipa: d.phonetic || '', pos: m.partOfSpeech || '', vi: off?.vi || nb?.vi || 'Nhấn Lưu để ghi nghĩa tiếng Việt', def: df.definition || '', example: df.example || '', synonyms: (m.synonyms || []).slice(0, 6), source: 'Online Dictionary API' };
+      } catch (e) {
+        if (off || nb) dictState.result = { ...(off || nb), word: clean, source: 'C1–C2 Vault (Offline)' };
+        else { dictState.result = null; dictState.error = `Chưa tìm thấy “${clean}”. Hãy thử ubiquitous, ephemeral, albeit, resilient...`; }
+      }
+      dictState.loading = false; render();
+    }
+
+    async function runTranslate() {
+      const text = dictState.transInput.trim(); if (!text) return;
+      dictState.transLoading = true; render();
+      const [from, to] = dictState.transDir === 'en-vi' ? ['en', 'vi'] : ['vi', 'en'];
+      try {
+        const res = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=${from}|${to}`);
+        if (!res.ok) throw new Error();
+        const out = (await res.json())?.responseData?.translatedText;
+        if (out) dictState.transOutput = out; else throw new Error();
+      } catch (e) {
+        dictState.transOutput = OFFLINE_TRANSLATE[text.toLowerCase()] || '(Offline fallback: kiểm tra kết nối mạng để dịch câu bất kỳ.)';
+      }
+      dictState.transLoading = false; render();
+    }
+
+    function renderDictSub(box) {
+      const r = dictState.result;
+      box.innerHTML = `
+        <div class="max-w-3xl space-y-4">
+          <div class="flex gap-1.5 card-soft p-1 rounded-xl w-fit">
+            <button id="dSubDict" class="px-3.5 py-1.5 rounded-lg text-xs font-bold ${dictState.tab === 'dict' ? 'btn-accent' : 'muted'}">Từ điển</button>
+            <button id="dSubTrans" class="px-3.5 py-1.5 rounded-lg text-xs font-bold ${dictState.tab === 'trans' ? 'btn-accent' : 'muted'}">Dịch thuật EN ↔ VI</button>
+          </div>
+          ${dictState.tab === 'dict' ? `
+            <form id="dictForm" class="flex gap-2">
+              <input id="dictIn" value="${esc(dictState.query)}" placeholder="Tra từ tiếng Anh bất kỳ..." class="input-theme px-4 py-2.5 text-sm flex-1" />
+              <button class="btn-accent px-5 py-2.5 rounded-xl text-xs">Tra từ</button>
+            </form>
+            ${dictState.loading ? '<div class="card p-6 text-center muted text-sm">Đang tra cứu...</div>' :
+              dictState.error ? `<div class="card p-6 text-center text-rose-400 text-sm">${esc(dictState.error)}</div>` :
+              r ? `
+                <div class="card p-6 space-y-3">
+                  <div class="flex items-start justify-between gap-2">
+                    <div>
+                      <div class="font-display text-3xl font-bold">${esc(r.word)}</div>
+                      <div class="text-xs muted mt-1">${esc(r.ipa || '')} · ${esc(r.pos || '')} · ${esc(r.source || '')}</div>
+                    </div>
+                    <div class="flex gap-2">
+                      <button id="dSpk" class="btn-ghost p-2 rounded-xl"><i data-lucide="volume-2" class="w-4 h-4"></i></button>
+                      <button id="dSave" class="btn-accent px-4 py-2 rounded-xl text-xs">+ Lưu Vault</button>
+                    </div>
+                  </div>
+                  <div class="p-3 rounded-xl card-soft font-semibold text-sm">${esc(r.vi)}</div>
+                  ${r.def ? `<div class="text-sm">${esc(r.def)}</div>` : ''}
+                  ${r.example ? `<div class="text-xs italic muted">“${esc(r.example)}”</div>` : ''}
+                </div>` : ''}
+          ` : `
+            <div class="card p-5 space-y-3">
+              <div class="flex justify-between items-center"><span class="text-xs font-bold">${dictState.transDir === 'en-vi' ? 'Anh → Việt' : 'Việt → Anh'}</span><button id="tSwap" class="btn-ghost px-3 py-1 rounded-lg text-xs font-semibold">Đổi chiều</button></div>
+              <textarea id="tIn" rows="3" class="input-theme w-full p-3 text-sm">${esc(dictState.transInput)}</textarea>
+              <button id="tRun" class="btn-accent px-5 py-2 rounded-xl text-xs">${dictState.transLoading ? 'Đang dịch...' : 'Dịch ngay'}</button>
+              <div class="p-4 rounded-xl card-soft space-y-2">
+                <div class="flex justify-between text-xs muted"><span>Bản dịch</span><button id="tCopy" class="text-accent font-semibold">Sao chép</button></div>
+                <div class="text-sm font-semibold">${esc(dictState.transOutput || '...')}</div>
+              </div>
+            </div>`}
+        </div>`;
+
+      document.getElementById('dSubDict').addEventListener('click', () => { dictState.tab = 'dict'; renderDictSub(box); lucide.createIcons(); });
+      document.getElementById('dSubTrans').addEventListener('click', () => { dictState.tab = 'trans'; renderDictSub(box); lucide.createIcons(); });
+      document.getElementById('dictForm')?.addEventListener('submit', e => { e.preventDefault(); lookupDict(document.getElementById('dictIn').value); });
+      document.getElementById('dSpk')?.addEventListener('click', () => r && speakText(r.word));
+      document.getElementById('dSave')?.addEventListener('click', () => r && openWordModal(null, { ...r, vi: r.vi.startsWith('Nhấn') ? '' : r.vi }));
+      document.getElementById('tSwap')?.addEventListener('click', () => { dictState.transDir = dictState.transDir === 'en-vi' ? 'vi-en' : 'en-vi'; const t = dictState.transInput; dictState.transInput = dictState.transOutput; dictState.transOutput = t; renderDictSub(box); });
+      document.getElementById('tIn')?.addEventListener('input', e => dictState.transInput = e.target.value);
+      document.getElementById('tRun')?.addEventListener('click', runTranslate);
+      document.getElementById('tCopy')?.addEventListener('click', () => copyText(dictState.transOutput));
+    }
+
+    // =========================================================================
+    // 4. ADVANCED C1–C2 GRAMMAR LAB
+    // =========================================================================
+    function renderGrammar(main) {
+      const cats = ['all', ...new Set(GRAMMAR_ITEMS.map(g => g.category))];
+      const items = grammarState.cat === 'all' ? GRAMMAR_ITEMS : GRAMMAR_ITEMS.filter(g => g.category === grammarState.cat);
+
+      main.innerHTML = `
+        <div class="space-y-5 animate-in">
+          <div>
+            <h1 class="font-display text-2xl sm:text-3xl font-bold">Ngữ pháp Nâng cao C1–C2</h1>
+            <p class="text-xs sm:text-sm muted">Những cấu trúc đắt giá giúp câu văn trở nên tinh tế, học thuật và tự nhiên như người bản xứ.</p>
+          </div>
+          <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+            ${cats.map(c => `<button data-gcat="${esc(c)}" class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold ${grammarState.cat === c ? 'btn-accent' : 'btn-ghost'}">${c === 'all' ? 'Tất cả cấu trúc' : esc(c)}</button>`).join('')}
+          </div>
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            ${items.map(g => {
+              const rev = grammarState.revealed[g.id];
+              const ans = (grammarState.answers[g.id] || '').trim().toLowerCase();
+              const isOk = ans && ans === g.practice.answer.toLowerCase();
+              return `
+                <div class="card p-6 space-y-4">
+                  <div class="flex items-start justify-between gap-2">
+                    <div>
+                      <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-accent-soft text-accent">${esc(g.level)} · ${esc(g.category)}</span>
+                      <h2 class="font-display text-xl font-bold mt-2">${esc(g.title)}</h2>
+                    </div>
+                    <button data-speak="${esc(g.examples[0])}" class="p-2 rounded-xl btn-ghost shrink-0" title="Nghe ví dụ"><i data-lucide="volume-2" class="w-4 h-4"></i></button>
+                  </div>
+                  <p class="text-sm muted leading-relaxed">${esc(g.nuance)}</p>
+                  <div class="p-3 rounded-xl card-soft text-xs font-mono text-accent">${esc(g.formula)}</div>
+                  <div class="space-y-1.5 text-sm">
+                    ${g.examples.map(ex => `<div class="pl-3 border-l-2 border-[var(--accent)] leading-relaxed">${esc(ex)}</div>`).join('')}
+                  </div>
+                  <div class="text-xs p-2.5 rounded-xl bg-rose-500/10 border border-rose-400/20 text-rose-300"><strong>Lưu ý:</strong> ${esc(g.mistake)}</div>
+                  <!-- Quick Practice -->
+                  <div class="pt-3 border-t border-theme space-y-2">
+                    <div class="text-[11px] font-bold uppercase muted">Luyện nhanh</div>
+                    <div class="text-xs font-medium">${esc(g.practice.prompt)}</div>
+                    <div class="flex gap-2">
+                      <input data-ginput="${g.id}" value="${esc(grammarState.answers[g.id] || '')}" placeholder="Điền từ..." class="input-theme px-3 py-1.5 text-xs flex-1" />
+                      <button data-gcheck="${g.id}" class="btn-accent px-3 py-1.5 rounded-lg text-xs">Kiểm tra</button>
+                      <button data-ghint="${g.id}" class="btn-ghost px-3 py-1.5 rounded-lg text-xs">${rev ? 'Ẩn đáp án' : 'Gợi ý'}</button>
+                    </div>
+                    ${ans ? `<div class="text-xs font-semibold ${isOk ? 'text-emerald-400' : 'text-amber-400'}">${isOk ? '✅ Chính xác! (+5 xu)' : 'Chưa đúng rồi, thử lại nhé!'}</div>` : ''}
+                    ${rev ? `<div class="text-xs text-accent">💡 ${esc(g.practice.hint)} — Đáp án: <strong>${esc(g.practice.answer)}</strong></div>` : ''}
+                  </div>
+                </div>`;
+            }).join('')}
+          </div>
+        </div>`;
+
+      main.querySelectorAll('[data-gcat]').forEach(b => b.addEventListener('click', () => { grammarState.cat = b.dataset.gcat; render(); }));
+      main.querySelectorAll('[data-speak]').forEach(b => b.addEventListener('click', () => speakText(b.dataset.speak)));
+      main.querySelectorAll('[data-ginput]').forEach(i => i.addEventListener('input', e => grammarState.answers[i.dataset.ginput] = e.target.value));
+      main.querySelectorAll('[data-ghint]').forEach(b => b.addEventListener('click', () => { grammarState.revealed[b.dataset.ghint] = !grammarState.revealed[b.dataset.ghint]; render(); }));
+      main.querySelectorAll('[data-gcheck]').forEach(b => b.addEventListener('click', () => {
+        const g = GRAMMAR_ITEMS.find(x => x.id === b.dataset.gcheck);
+        const val = (grammarState.answers[g.id] || '').trim().toLowerCase();
+        if (val === g.practice.answer.toLowerCase()) { playSfx('correct'); addCoins(5, 'Đúng bài Grammar C1–C2!'); } else playSfx('wrong');
+        render();
+      }));
+    }
+
+    // =========================================================================
+    // 5. MEDIA HUB: ACADEMIC ARTICLES & PODCASTS
+    // =========================================================================
+    function stopPodcastSpeech() {
+      mediaState.isPlaying = false;
+      mediaState.playingLine = -1;
+      try { window.speechSynthesis.cancel(); } catch (e) {}
+    }
+
+    function playPodcastSequence(ep, startIndex = 0) {
+      stopPodcastSpeech();
+      mediaState.isPlaying = true;
+      const playNext = (idx) => {
+        if (!mediaState.isPlaying || idx >= ep.lines.length) {
+          mediaState.isPlaying = false; mediaState.playingLine = -1;
+          if (currentTab === 'media') render();
+          return;
+        }
+        mediaState.playingLine = idx;
+        render();
+        speakText(ep.lines[idx].text, state.settings.voiceLang, mediaState.speed, () => {
+          if (mediaState.isPlaying) playNext(idx + 1);
+        });
+      };
+      playNext(startIndex);
+    }
+
+    function formatHighlightedText(text, glossary) {
+      return esc(text).replace(/\[\[([^\]]+)\]\]/g, (_, word) => {
+        const key = word.trim();
+        return `<span class="lex-word" data-gloss="${esc(key)}">${esc(key)}</span>`;
+      });
+    }
+
+    function renderMedia(main) {
+      const art = MEDIA_ARTICLES.find(a => a.id === mediaState.selectedArticle) || MEDIA_ARTICLES[0];
+      const ep = PODCAST_EPISODES.find(e => e.id === mediaState.selectedPodcast) || PODCAST_EPISODES[0];
+
+      main.innerHTML = `
+        <div class="space-y-5 animate-in">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h1 class="font-display text-2xl sm:text-3xl font-bold">Báo & Podcast Học thuật</h1>
+              <p class="text-xs sm:text-sm muted">Chủ đề gần gũi (Idol, Peer Pressure, Academic Burnout, Tư duy phát triển) viết bằng từ vựng C1–C2.</p>
+            </div>
+            <div class="flex gap-1 p-1 rounded-xl card-soft shrink-0">
+              <button id="mTabArt" class="px-4 py-1.5 rounded-lg text-xs font-bold ${mediaState.sub === 'articles' ? 'btn-accent' : 'muted'}">📰 Bài báo</button>
+              <button id="mTabPod" class="px-4 py-1.5 rounded-lg text-xs font-bold ${mediaState.sub === 'podcasts' ? 'btn-accent' : 'muted'}">🎧 Podcast</button>
+            </div>
+          </div>
+
+          ${mediaState.sub === 'articles' ? `
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+              <div class="lg:col-span-4 space-y-2.5">
+                ${MEDIA_ARTICLES.map(a => `
+                  <button data-art="${a.id}" class="card p-4 w-full text-left transition ${a.id === art.id ? 'ring-2 ring-[var(--accent)] bg-accent-soft' : 'card-hover'}">
+                    <div class="flex items-center justify-between text-[10px] font-bold uppercase text-accent">
+                      <span>${esc(a.tag)}</span><span>${esc(a.level)} · ${esc(a.readTime)}</span>
+                    </div>
+                    <div class="font-display font-bold text-sm mt-1.5 leading-snug">${esc(a.title)}</div>
+                  </button>`).join('')}
+              </div>
+
+              <article class="card p-6 sm:p-8 lg:col-span-8 space-y-5">
+                <div class="space-y-2 border-b border-theme pb-5">
+                  <div class="flex items-center justify-between gap-2 flex-wrap">
+                    <span class="text-[11px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full bg-accent-soft text-accent">${esc(art.tag)} · ${esc(art.level)}</span>
+                    <button id="artReadAloud" class="btn-ghost px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5"><i data-lucide="volume-2" class="w-3.5 h-3.5"></i> Nghe toàn bài</button>
+                  </div>
+                  <h2 class="font-display text-2xl sm:text-3xl font-bold leading-tight">${esc(art.title)}</h2>
+                  <p class="text-sm muted">${esc(art.subtitle)}</p>
+                  <div class="text-[11px] text-accent">💡 Chạm vào các từ được gạch chân để xem nghĩa, nghe phát âm và lưu vào Sổ tay.</div>
+                </div>
+                <div class="space-y-4 text-[15px] leading-8">
+                  ${art.paragraphs.map(p => `<p>${formatHighlightedText(p, art.glossary)}</p>`).join('')}
+                </div>
+              </article>
+            </div>
+          ` : `
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+              <div class="lg:col-span-4 space-y-2.5">
+                ${PODCAST_EPISODES.map(p => `
+                  <button data-pod="${p.id}" class="card p-4 w-full text-left transition ${p.id === ep.id ? 'ring-2 ring-[var(--accent)] bg-accent-soft' : 'card-hover'}">
+                    <div class="flex items-center justify-between text-[10px] font-bold uppercase text-accent">
+                      <span>${esc(p.tag)}</span><span>${esc(p.duration)}</span>
+                    </div>
+                    <div class="font-display font-bold text-sm mt-1.5">${esc(p.title)}</div>
+                    <div class="text-[11px] muted mt-1">${esc(p.host)}</div>
+                  </button>`).join('')}
+              </div>
+
+              <div class="card p-6 sm:p-7 lg:col-span-8 space-y-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-theme">
+                  <div>
+                    <div class="text-[11px] font-bold uppercase text-accent">${esc(ep.tag)} · ${esc(ep.level)}</div>
+                    <h2 class="font-display text-xl sm:text-2xl font-bold mt-1">${esc(ep.title)}</h2>
+                    <div class="text-xs muted mt-0.5">${esc(ep.host)} · ${esc(ep.duration)}</div>
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <select id="podSpeed" class="input-theme px-2 py-2 text-xs font-semibold">
+                      <option value="0.82" ${mediaState.speed === 0.82 ? 'selected' : ''}>0.82x</option>
+                      <option value="0.95" ${mediaState.speed === 0.95 ? 'selected' : ''}>0.95x</option>
+                      <option value="1.15" ${mediaState.speed === 1.15 ? 'selected' : ''}>1.15x</option>
+                    </select>
+                    <button id="podPlayBtn" class="btn-accent px-5 py-2.5 rounded-xl text-xs flex items-center gap-2">
+                      <i data-lucide="${mediaState.isPlaying ? 'square' : 'play'}" class="w-4 h-4"></i>
+                      <span>${mediaState.isPlaying ? 'Dừng' : 'Phát Podcast'}</span>
+                    </button>
+                  </div>
+                </div>
+                <div class="space-y-3">
+                  ${ep.lines.map((ln, idx) => `
+                    <button data-podline="${idx}" class="w-full text-left p-4 rounded-2xl border transition ${mediaState.playingLine === idx ? 'bg-accent-soft border-[var(--accent)]' : 'card-soft hover:border-[var(--border-strong)]'}">
+                      <div class="text-[11px] font-bold uppercase text-accent mb-1">${esc(ln.speaker)}</div>
+                      <div class="text-sm leading-relaxed">${esc(ln.text)}</div>
+                    </button>`).join('')}
+                </div>
+              </div>
+            </div>
+          `}
+        </div>`;
+
+      document.getElementById('mTabArt').addEventListener('click', () => { stopPodcastSpeech(); mediaState.sub = 'articles'; render(); });
+      document.getElementById('mTabPod').addEventListener('click', () => { mediaState.sub = 'podcasts'; render(); });
+      main.querySelectorAll('[data-art]').forEach(b => b.addEventListener('click', () => { mediaState.selectedArticle = b.dataset.art; render(); }));
+      main.querySelectorAll('[data-pod]').forEach(b => b.addEventListener('click', () => { stopPodcastSpeech(); mediaState.selectedPodcast = b.dataset.pod; render(); }));
+      document.getElementById('artReadAloud')?.addEventListener('click', () => {
+        const plain = art.paragraphs.join(' ').replace(/\[\[|\]\]/g, '');
+        speakText(plain, state.settings.voiceLang, 0.94);
+        showToast('Đang đọc bài viết bằng giọng nói trình duyệt!', 'info');
+      });
+      main.querySelectorAll('[data-gloss]').forEach(el => el.addEventListener('click', () => {
+        const term = el.dataset.gloss;
+        const g = art.glossary[term];
+        if (!g) return;
+        const exists = state.words.some(w => w.word.toLowerCase() === term.toLowerCase());
+        openModal(`
+          <div class="space-y-4">
+            <div class="flex items-start justify-between">
+              <div>
+                <div class="text-[11px] font-bold uppercase text-accent">Từ vựng C1–C2 trong bài</div>
+                <div class="font-display text-3xl font-bold mt-1">${esc(term)}</div>
+                <div class="text-xs muted mt-0.5">${esc(g.ipa)}</div>
+              </div>
+              <button id="mClose" class="p-1.5 rounded-lg btn-ghost">✕</button>
+            </div>
+            <div class="p-3.5 rounded-xl card-soft text-sm font-semibold">${esc(g.vi)}</div>
+            <div class="text-xs muted">${esc(g.def)}</div>
+            <div class="flex gap-2 justify-end pt-2">
+              <button id="gSpeak" class="btn-ghost px-4 py-2 rounded-xl text-xs font-semibold">🔊 Phát âm</button>
+              <button id="gSave" class="btn-accent px-5 py-2 rounded-xl text-xs" ${exists ? 'disabled' : ''}>${exists ? '✓ Đã có trong Sổ tay' : '+ Lưu vào Sổ tay'}</button>
+            </div>
+          </div>
+        `, b => {
+          b.querySelector('#mClose').addEventListener('click', closeModal);
+          b.querySelector('#gSpeak').addEventListener('click', () => speakText(term));
+          b.querySelector('#gSave')?.addEventListener('click', () => {
+            state.words.unshift({ id: 'w_' + Date.now(), word: term, ipa: g.ipa, pos: 'phrase', level: 'C2', register: 'Academic', root: 'other', vi: g.vi, def: g.def, example: '', family: [], srs: { interval: 0, ease: 2.5, reps: 0, nextReview: Date.now() - 1000 }, createdAt: Date.now() });
+            addCoins(5, `Đã lưu “${term}”!`); saveState(); closeModal();
+          });
+        });
+      }));
+      document.getElementById('podSpeed')?.addEventListener('change', e => mediaState.speed = Number(e.target.value));
+      document.getElementById('podPlayBtn')?.addEventListener('click', () => {
+        if (mediaState.isPlaying) { stopPodcastSpeech(); render(); }
+        else playPodcastSequence(ep, 0);
+      });
+      main.querySelectorAll('[data-podline]').forEach(b => b.addEventListener('click', () => playPodcastSequence(ep, Number(b.dataset.podline))));
+    }
+
+    // =========================================================================
+    // 6. WORD CHAIN ARENA (Ranked / Bot / Local PvP)
+    // =========================================================================
+    function stopArenaTimers() {
+      if (arenaState.intervalId) { clearInterval(arenaState.intervalId); arenaState.intervalId = null; }
+      if (arenaState.botTimeoutId) { clearTimeout(arenaState.botTimeoutId); arenaState.botTimeoutId = null; }
+    }
+    function getValidPool() {
+      const s = new Set(BOT_WORD_POOL.map(w => w.toLowerCase()));
+      state.words.forEach(w => { if (/^[a-zA-Z]{2,}$/.test(w.word)) s.add(w.word.toLowerCase()); });
+      return s;
+    }
+    function startArenaMatch() {
+      stopArenaTimers();
+      arenaState.active = true; arenaState.result = null; arenaState.chain = []; arenaState.used = new Set();
+      arenaState.p1Score = 0; arenaState.p2Score = 0; arenaState.matchNotebookCount = 0; arenaState.turn = 'p1'; arenaState.feedback = '';
+      arenaState.maxTimer = arenaState.mode === 'ranked' ? 18 : 24;
+      const nb = state.words.filter(w => /^[a-zA-Z]{3,}$/.test(w.word));
+      const st = nb.length ? nb[Math.floor(Math.random() * nb.length)].word.toLowerCase() : 'eloquent';
+      arenaState.used.add(st);
+      arenaState.chain.push({ word: st, by: 'Khởi đầu', fromNotebook: !!nb.length });
+      arenaState.requiredLetter = st.slice(-1);
+      startTurnTimer(); render();
+    }
+    function startTurnTimer() {
+      if (arenaState.intervalId) clearInterval(arenaState.intervalId);
+      arenaState.timer = arenaState.maxTimer;
+      arenaState.intervalId = setInterval(() => {
+        if (!arenaState.active) { stopArenaTimers(); return; }
+        arenaState.timer -= 1;
+        const tv = document.getElementById('arenaTimerVal');
+        const tb = document.getElementById('arenaTimerBar');
+        if (tv) tv.textContent = `${arenaState.timer}s`;
+        if (tb) tb.style.width = `${Math.max(0, (arenaState.timer / arenaState.maxTimer) * 100)}%`;
+        if (arenaState.timer <= 0) finishArenaMatch(arenaState.turn === 'p1' ? 'p2' : 'p1', 'Hết giờ!');
+      }, 1000);
+    }
+    function submitArenaWord(raw) {
+      if (!arenaState.active) return;
+      const w = raw.trim().toLowerCase();
+      if (!/^[a-z]{2,}$/.test(w)) { arenaState.feedback = 'Nhập 1 từ tiếng Anh hợp lệ (≥2 chữ cái).'; renderFb(); return; }
+      if (w[0] !== arenaState.requiredLetter) { arenaState.feedback = `Từ phải bắt đầu bằng chữ “${arenaState.requiredLetter.toUpperCase()}”!`; playSfx('wrong'); renderFb(); return; }
+      if (arenaState.used.has(w)) { arenaState.feedback = `Từ “${w}” đã dùng rồi!`; playSfx('wrong'); renderFb(); return; }
+      if (arenaState.strictCheck && !getValidPool().has(w)) { arenaState.feedback = `“${w}” chưa có trong Vault/Pool.`; playSfx('wrong'); renderFb(); return; }
+
+      const fromNb = state.words.some(i => i.word.toLowerCase() === w);
+      const pts = fromNb ? 25 : 10;
+      arenaState.used.add(w);
+      arenaState.chain.push({ word: w, by: arenaState.turn === 'p1' ? arenaState.p1Name : (arenaState.mode === 'pvp' ? arenaState.p2Name : 'Bot'), fromNotebook: fromNb });
+      arenaState.requiredLetter = w.slice(-1);
+      arenaState.feedback = fromNb ? `🔥 Từ C1–C2 trong Vault! (+${pts} điểm, x2 thưởng)` : `✅ Hợp lệ! (+${pts} điểm)`;
+      playSfx(fromNb ? 'coin' : 'correct');
+      if (arenaState.turn === 'p1') { arenaState.p1Score += pts; if (fromNb) arenaState.matchNotebookCount++; arenaState.turn = 'p2'; }
+      else { arenaState.p2Score += pts; arenaState.turn = 'p1'; }
+      startTurnTimer(); render();
+      if (arenaState.mode !== 'pvp' && arenaState.turn === 'p2' && arenaState.active) {
+        arenaState.botTimeoutId = setTimeout(botTurn, arenaState.botDiff === 'hard' ? 900 : 1400);
+      }
+    }
+    function botTurn() {
+      if (!arenaState.active || arenaState.turn !== 'p2') return;
+      const cands = Array.from(getValidPool()).filter(w => w[0] === arenaState.requiredLetter && !arenaState.used.has(w));
+      if (!cands.length || (arenaState.chain.length >= 4 && Math.random() < (arenaState.botDiff === 'easy' ? 0.25 : 0.08))) {
+        finishArenaMatch('p1', 'Bot không tìm được từ!'); return;
+      }
+      submitArenaWord(cands[Math.floor(Math.random() * cands.length)]);
+    }
+    function finishArenaMatch(winner, reason) {
+      stopArenaTimers(); arenaState.active = false;
+      const win = winner === 'p1';
+      let coins = win ? 30 + arenaState.matchNotebookCount * 12 : 10;
+      if (state.coinBoosterMatches > 0) { coins *= 2; state.coinBoosterMatches -= 1; }
+      let rpDelta = 0;
+      if (arenaState.mode === 'ranked') { rpDelta = win ? 32 + arenaState.matchNotebookCount * 5 : -10; state.rp = Math.max(0, state.rp + rpDelta); }
+      if (win) { state.arenaStats.wins++; fireConfetti(); playSfx('win'); } else { state.arenaStats.losses++; playSfx('wrong'); }
+      state.coins += coins; state.xp += win ? 30 : 10; recordDailyActivity(1); saveState();
+      arenaState.result = { win, reason, coins, rpDelta };
+      render();
+    }
+    function renderFb() { const el = document.getElementById('arenaFb'); if (el) el.textContent = arenaState.feedback; }
+    function useHint() {
+      if (state.hintTokens <= 0) return showToast('Hết lượt gợi ý! Mua ở Lab nhé.', 'warning');
+      const cand = Array.from(getValidPool()).find(w => w[0] === arenaState.requiredLetter && !arenaState.used.has(w));
+      if (!cand) return showToast('Không có gợi ý phù hợp.', 'info');
+      state.hintTokens -= 1; saveState();
+      const inp = document.getElementById('arenaIn'); if (inp) { inp.value = cand; inp.focus(); }
+      arenaState.feedback = `💡 Gợi ý: ${cand}`; renderFb(); updateHUD();
+    }
+
+    function renderArena(main) {
+      const { current, next } = getRank(state.rp);
+      const pct = next ? Math.min(100, Math.round(((state.rp - current.minRP) / Math.max(1, next.minRP - current.minRP)) * 100)) : 100;
+      main.innerHTML = `
+        <div class="max-w-4xl mx-auto space-y-5 animate-in">
+          <div class="card p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+              <div class="w-14 h-14 rounded-2xl bg-accent-soft flex items-center justify-center text-3xl">${current.icon}</div>
+              <div>
+                <div class="text-[11px] font-bold uppercase text-accent">Ranked Word-Chain Arena</div>
+                <h1 class="font-display text-2xl font-bold">${current.name} <span class="text-sm font-normal muted">(${state.rp} RP)</span></h1>
+                <div class="w-48 h-1.5 rounded-full bg-surface-2 mt-2 overflow-hidden"><div class="h-full rounded-full" style="width:${pct}%; background:var(--accent);"></div></div>
+              </div>
+            </div>
+            <div class="flex gap-2 text-xs">
+              <div class="card-soft px-3.5 py-2 text-center"><div class="font-bold text-sm">${state.arenaStats.wins}W / ${state.arenaStats.losses}L</div><div class="muted">Tỉ số</div></div>
+              <div class="card-soft px-3.5 py-2 text-center"><div class="font-bold text-sm">${state.hintTokens}</div><div class="muted">Gợi ý</div></div>
+            </div>
+          </div>
+
+          ${!arenaState.active ? `
+            ${arenaState.result ? `
+              <div class="card p-6 text-center space-y-2 border-2" style="border-color:${arenaState.result.win ? 'var(--success)' : 'var(--danger)'}">
+                <div class="text-4xl">${arenaState.result.win ? '🏆' : '💪'}</div>
+                <h2 class="font-display text-2xl font-bold">${arenaState.result.win ? 'Chiến thắng!' : 'Cố lên ván sau!'}</h2>
+                <p class="text-xs muted">${esc(arenaState.result.reason)} · +${arenaState.result.coins} 🪙 ${arenaState.result.rpDelta ? `· ${arenaState.result.rpDelta > 0 ? '+' : ''}${arenaState.result.rpDelta} RP` : ''}</p>
+              </div>` : ''}
+            <div class="card p-6 space-y-5">
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                ${[
+                  { id: 'ranked', t: '🏆 Đấu Hạng', d: 'Leo Rank từ Đồng đến Cao Thủ.' },
+                  { id: 'bot', t: '🤖 Đấu Bot', d: 'Luyện phản xạ nối từ C1–C2.' },
+                  { id: 'pvp', t: '👥 2 Người', d: 'Đấu trực tiếp cùng bạn bè.' },
+                ].map(m => `<button data-am="${m.id}" class="p-4 rounded-2xl border text-left ${arenaState.mode === m.id ? 'bg-accent-soft border-[var(--accent)]' : 'card-soft'}"><div class="font-bold">${m.t}</div><div class="text-xs muted mt-1">${m.d}</div></button>`).join('')}
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-theme">
+                <span class="text-xs muted">🔥 Dùng từ trong Sổ tay C1–C2 để nhận <strong>25 điểm + x2 xu</strong>!</span>
+                <button id="aStart" class="btn-accent px-6 py-2.5 rounded-xl text-sm">Bắt đầu ngay</button>
+              </div>
+            </div>
+          ` : `
+            <div class="card p-6 space-y-4">
+              <div class="flex items-center justify-between text-sm font-bold">
+                <span>${esc(arenaState.p1Name)}: ${arenaState.p1Score} · ${arenaState.mode === 'pvp' ? esc(arenaState.p2Name) : 'Bot'}: ${arenaState.p2Score}</span>
+                <div class="flex items-center gap-3"><span id="arenaTimerVal" class="text-amber-400 font-display text-lg">${arenaState.timer}s</span><button id="aQuit" class="btn-ghost px-3 py-1 rounded-lg text-xs">Dừng</button></div>
+              </div>
+              <div class="w-full h-1.5 rounded-full bg-surface-2 overflow-hidden"><div id="arenaTimerBar" class="h-full transition-all duration-1000" style="width:${(arenaState.timer / arenaState.maxTimer) * 100}%; background:var(--accent);"></div></div>
+              <div class="text-center py-6 rounded-2xl card-soft">
+                <div class="text-xs muted">Từ trước: <strong>${esc(arenaState.chain[arenaState.chain.length - 1]?.word || '')}</strong></div>
+                <div class="font-display text-5xl font-bold text-accent mt-2">${arenaState.requiredLetter.toUpperCase()}</div>
+              </div>
+              <form id="aForm" class="flex gap-2">
+                <input id="arenaIn" autocomplete="off" ${arenaState.mode !== 'pvp' && arenaState.turn === 'p2' ? 'disabled' : ''} placeholder="Nhập từ bắt đầu bằng ${arenaState.requiredLetter.toUpperCase()}..." class="input-theme px-4 py-3 text-sm flex-1" />
+                <button type="button" id="aHint" class="btn-ghost px-3.5 rounded-xl text-xs font-semibold">💡 ${state.hintTokens}</button>
+                <button type="submit" class="btn-accent px-5 rounded-xl text-sm">Gửi</button>
+              </form>
+              <div id="arenaFb" class="text-xs font-semibold min-h-[16px]">${esc(arenaState.feedback)}</div>
+              <div class="flex flex-wrap gap-2 pt-2 border-t border-theme">
+                ${arenaState.chain.slice().reverse().map(c => `<span class="text-xs px-3 py-1 rounded-full ${c.fromNotebook ? 'bg-accent-soft text-accent font-bold' : 'card-soft'}">${esc(c.word)} ${c.fromNotebook ? '📒' : ''}</span>`).join('')}
+              </div>
+            </div>`}
+        </div>`;
+
+      main.querySelectorAll('[data-am]').forEach(b => b.addEventListener('click', () => { arenaState.mode = b.dataset.am; render(); }));
+      document.getElementById('aStart')?.addEventListener('click', startArenaMatch);
+      document.getElementById('aQuit')?.addEventListener('click', () => finishArenaMatch('p2', 'Bạn đã dừng trận đấu.'));
+      document.getElementById('aHint')?.addEventListener('click', useHint);
+      document.getElementById('aForm')?.addEventListener('submit', e => { e.preventDefault(); submitArenaWord(document.getElementById('arenaIn').value); });
+      if (arenaState.active && !(arenaState.mode !== 'pvp' && arenaState.turn === 'p2')) setTimeout(() => document.getElementById('arenaIn')?.focus(), 40);
+    }
+
+    // =========================================================================
+    // 7. LAB: SHOP & FUTURISTIC CUSTOMIZATION
+    // =========================================================================
+    function renderShop(main) {
+      main.innerHTML = `
+        <div class="space-y-6 animate-in">
+          <div class="flex items-center justify-between gap-3">
+            <div>
+              <h1 class="font-display text-2xl sm:text-3xl font-bold">Lab · Tùy biến & Cửa hàng</h1>
+              <p class="text-xs sm:text-sm muted">Cá nhân hóa không gian học tập theo phong cách tương lai của riêng bạn.</p>
+            </div>
+            <div class="card-soft px-4 py-2 rounded-2xl font-display font-bold">🪙 ${state.coins}</div>
+          </div>
+
+          <div class="card p-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
+            <div><label class="muted font-semibold">Tên hiển thị</label><input id="cName" value="${esc(state.userName)}" class="input-theme w-full p-2.5 mt-1 text-sm" /></div>
+            <div><label class="muted font-semibold">Màu nền tùy chọn</label><div class="flex gap-2 mt-1"><input id="cBg" type="color" value="${state.customBg || '#070913'}" class="w-10 h-9 rounded cursor-pointer border border-theme" /><button id="cBgReset" class="btn-ghost px-3 rounded-lg">Reset</button></div></div>
+            <div><label class="muted font-semibold">Màu nhấn Accent</label><div class="flex gap-2 mt-1"><input id="cAcc" type="color" value="${state.customAccent || '#7c8cff'}" class="w-10 h-9 rounded cursor-pointer border border-theme" /><button id="cAccReset" class="btn-ghost px-3 rounded-lg">Reset</button></div></div>
+            <div><label class="muted font-semibold">Mục tiêu/ngày: <strong id="cGoalLbl">${state.dailyGoal}</strong></label><input id="cGoal" type="range" min="5" max="50" step="5" value="${state.dailyGoal}" class="w-full mt-3" /></div>
+          </div>
+
+          <div class="space-y-3">
+            <h2 class="font-display font-bold text-lg">Giao diện (Themes)</h2>
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3.5">
+              ${THEMES.map(t => {
+                const owned = state.unlockedThemes.includes(t.id);
+                const active = state.theme === t.id && !state.customBg;
+                return `
+                  <div class="card p-4 space-y-3 ${active ? 'ring-2 ring-[var(--accent)]' : ''}">
+                    <div class="h-14 rounded-xl border border-theme flex items-center justify-center gap-2" style="background:${t.bg}">
+                      <span class="w-5 h-5 rounded-full" style="background:${t.preview}"></span>
+                      <span class="w-10 h-2 rounded-full opacity-60" style="background:${t.preview}"></span>
+                    </div>
+                    <div class="font-bold text-sm">${t.name}</div>
+                    ${owned
+                      ? `<button data-ut="${t.id}" class="w-full py-2 rounded-xl text-xs font-bold ${active ? 'bg-accent-soft text-accent' : 'btn-ghost'}">${active ? '✓ Đang dùng' : 'Áp dụng'}</button>`
+                      : `<button data-bt="${t.id}" class="w-full py-2 rounded-xl text-xs btn-accent">Mở khóa · 🪙 ${t.price}</button>`}
+                  </div>`;
+              }).join('')}
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+            <div class="card p-4 flex items-center justify-between"><div><div class="font-bold text-sm">💡 +3 Gợi ý Arena</div><div class="text-xs muted">Hiện có: ${state.hintTokens}</div></div><button data-bi="hint" class="btn-accent px-3.5 py-2 rounded-xl text-xs">🪙 45</button></div>
+            <div class="card p-4 flex items-center justify-between"><div><div class="font-bold text-sm">❄️ Khiên bảo vệ Streak</div><div class="text-xs muted">Hiện có: ${state.streakFreeze}</div></div><button data-bi="freeze" class="btn-accent px-3.5 py-2 rounded-xl text-xs">🪙 80</button></div>
+            <div class="card p-4 flex items-center justify-between"><div><div class="font-bold text-sm">⚡ x2 Xu (3 trận Arena)</div><div class="text-xs muted">Còn: ${state.coinBoosterMatches}</div></div><button data-bi="boost" class="btn-accent px-3.5 py-2 rounded-xl text-xs">🪙 90</button></div>
+          </div>
+        </div>`;
+
+      document.getElementById('cName').addEventListener('change', e => { state.userName = e.target.value.trim() || 'Scholar'; saveState(); updateHUD(); });
+      document.getElementById('cBg').addEventListener('input', e => { state.customBg = e.target.value; applyTheme(); saveState(); });
+      document.getElementById('cBgReset').addEventListener('click', () => { state.customBg = ''; saveState(); render(); });
+      document.getElementById('cAcc').addEventListener('input', e => { state.customAccent = e.target.value; applyTheme(); saveState(); });
+      document.getElementById('cAccReset').addEventListener('click', () => { state.customAccent = ''; saveState(); render(); });
+      document.getElementById('cGoal').addEventListener('input', e => { state.dailyGoal = Number(e.target.value); document.getElementById('cGoalLbl').textContent = state.dailyGoal; saveState(); });
+      main.querySelectorAll('[data-ut]').forEach(b => b.addEventListener('click', () => { state.theme = b.dataset.ut; state.customBg = ''; state.customAccent = ''; saveState(); render(); }));
+      main.querySelectorAll('[data-bt]').forEach(b => b.addEventListener('click', () => {
+        const t = THEMES.find(x => x.id === b.dataset.bt);
+        if (!t || state.coins < t.price) return showToast('Chưa đủ xu!', 'warning');
+        state.coins -= t.price; state.unlockedThemes.push(t.id); state.theme = t.id; state.customBg = ''; state.customAccent = '';
+        playSfx('win'); fireConfetti(); saveState(); render();
+      }));
+      main.querySelectorAll('[data-bi]').forEach(b => b.addEventListener('click', () => {
+        const k = b.dataset.bi;
+        if (k === 'hint' && state.coins >= 45) { state.coins -= 45; state.hintTokens += 3; }
+        else if (k === 'freeze' && state.coins >= 80) { state.coins -= 80; state.streakFreeze += 1; }
+        else if (k === 'boost' && state.coins >= 90) { state.coins -= 90; state.coinBoosterMatches += 3; }
+        else return showToast('Không đủ xu!', 'warning');
+        playSfx('coin'); saveState(); render(); showToast('Mua vật phẩm thành công!', 'success');
+      }));
+    }
+
+    // =========================================================================
+    // GLOBAL BINDINGS & BOOT
+    // =========================================================================
+    document.getElementById('brandHomeBtn').addEventListener('click', () => switchTab('overview'));
+    document.getElementById('hudStreakBtn').addEventListener('click', () => switchTab('overview'));
+    document.getElementById('hudCoinsBtn').addEventListener('click', () => switchTab('shop'));
+    document.getElementById('quickThemeBtn').addEventListener('click', () => switchTab('shop'));
+    document.getElementById('soundToggleBtn').addEventListener('click', () => { state.settings.sound = !state.settings.sound; saveState(); updateHUD(); });
+    document.getElementById('mobileMenuBtn').addEventListener('click', openMobileDrawer);
+    document.getElementById('mobileDrawerClose').addEventListener('click', closeMobileDrawer);
+    document.getElementById('mobileDrawerBackdrop').addEventListener('click', closeMobileDrawer);
+    document.getElementById('drawerSoundBtn').addEventListener('click', () => { state.settings.sound = !state.settings.sound; saveState(); updateHUD(); });
+    document.getElementById('drawerThemeBtn').addEventListener('click', () => { closeMobileDrawer(); switchTab('shop'); });
+    document.getElementById('modalOverlay').addEventListener('click', e => { if (e.target.id === 'modalOverlay') closeModal(); });
+
+    document.addEventListener('keydown', e => {
+      if (currentTab !== 'studio' || flashState.mode !== 'flashcard') return;
+      if (['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName)) return;
+      const cur = flashState.queue[flashState.index]; if (!cur) return;
+      if (e.code === 'Space') { e.preventDefault(); flashState.flipped = !flashState.flipped; document.getElementById('flashCardEl')?.classList.toggle('flipped', flashState.flipped); playSfx('flip'); }
+      else if (e.key === '1') rateFlashcard(0);
+      else if (e.key === '2') rateFlashcard(1);
+      else if (e.key === '3') rateFlashcard(2);
+      else if (e.key === '4') rateFlashcard(3);
+      else if (e.key.toLowerCase() === 's') speakText(cur.word);
+    });
+
+    buildFlashQueue();
+    setupReminderTimer();
+    render();
+  </script>
+</body>
+</html>
